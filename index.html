@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HSK 1~4급 단어장</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-light: #dbeafe;
+      --text: #111827;
+      --sub: #6b7280;
+      --ok: #16a34a;
+      --bad: #dc2626;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 18px; margin: 0; }
+    .count { font-size: 13px; color: var(--sub); font-weight: 600; }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sub);
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    main {
+      flex: 1;
+      padding: 16px;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hanzi {
+      font-size: 48px;
+      font-weight: 700;
+      margin: 10px 0 14px;
+      letter-spacing: 2px;
+    }
+    .pinyin {
+      font-size: 22px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .meaning {
+      font-size: 17px;
+      color: #374151;
+      line-height: 1.5;
+    }
+    .hint {
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 16px;
+    }
+    .hidden { display: none !important; }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    button.btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.btn-ok {
+      background: #dcfce7;
+      color: var(--ok);
+      border-color: #86efac;
+    }
+    button.btn-bad {
+      background: #fee2e2;
+      color: var(--bad);
+      border-color: #fca5a5;
+    }
+    .input-group {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 16px;
+      outline: none;
+    }
+    .input-group input:focus {
+      border-color: var(--primary);
+    }
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .result-ok { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+    .result-bad { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+    .list-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .list-hanzi { font-size: 20px; font-weight: 700; }
+    .list-sub { font-size: 13px; color: var(--sub); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>HSK 1~4급 단어장</h1>
+      <span class="count" id="totalCount">불러오는 중...</span>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="setMode('study')">단어 암기</button>
+      <button class="tab" onclick="setMode('quiz')">퀴즈</button>
+      <button class="tab" onclick="setMode('wrong')">오답노트</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="filters" id="filters">
+      <button class="chip active" onclick="setLevel('전체', this)">전체</button>
+      <button class="chip" onclick="setLevel('1급', this)">1급</button>
+      <button class="chip" onclick="setLevel('2급', this)">2급</button>
+      <button class="chip" onclick="setLevel('3급', this)">3급</button>
+      <button class="chip" onclick="setLevel('4급', this)">4급</button>
+    </div>
+
+    <!-- 단어 암기 모드 -->
+    <section id="studyView">
+      <div class="card" onclick="toggleAnswer()">
+        <div class="badge" id="studyBadge">1급 · #1</div>
+        <div class="hanzi" id="studyHanzi">-</div>
+        <div id="studyAnswer" class="hidden">
+          <div class="pinyin" id="studyPinyin">-</div>
+          <div class="meaning" id="studyMeaning">-</div>
+        </div>
+        <div class="hint" id="studyHint">카드를 터치하면 병음과 뜻이 보입니다</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="prevWord()">← 이전</button>
+        <button class="btn btn-primary" onclick="nextWord()">다음 →</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-bad" onclick="markWord(false)">헷갈림 (오답저장)</button>
+        <button class="btn btn-ok" onclick="markWord(true)">외웠음</button>
+      </div>
+      <button class="btn" onclick="shuffleWords()">순서 섞기</button>
+    </section>
+
+    <!-- 퀴즈 모드 -->
+    <section id="quizView" class="hidden">
+      <div class="card">
+        <div class="badge" id="quizBadge">퀴즈</div>
+        <div class="hanzi" id="quizHanzi">-</div>
+        <div class="input-group">
+          <label for="inPinyin">한어병음 (성조 기호 없이 입력 가능)</label>
+          <input id="inPinyin" type="text" placeholder="예: ayi" autocomplete="off" autocapitalize="none" />
+        </div>
+        <div class="input-group">
+          <label for="inMeaning">뜻 (핵심 단어만 입력해도 정답)</label>
+          <input id="inMeaning" type="text" placeholder="예: 아주머니" autocomplete="off" />
+        </div>
+        <button class="btn btn-primary" id="checkBtn" onclick="checkQuiz()">정답 확인</button>
+        <div id="quizResult" class="result-box hidden"></div>
+      </div>
+      <button class="btn" onclick="nextQuiz()">다음 문제 →</button>
+    </section>
+
+    <!-- 오답 노트 -->
+    <section id="wrongView" class="hidden">
+      <div id="wrongList"></div>
+    </section>
+  </main>
+
+  <script>
+    let allWords = [];
+    let filtered = [];
+    let mode = 'study';
+    let level = '전체';
+    let idx = 0;
+    let quizWord = null;
+    let wrongIds = JSON.parse(localStorage.getItem('hsk_wrong') || '[]');
+    let knownIds = JSON.parse(localStorage.getItem('hsk_known') || '[]');
+
+    async function loadWords() {
+      try {
+        const res = await fetch('./words.json');
+        allWords = await res.json();
+        document.getElementById('totalCount').textContent = `총 ${allWords.length}단어`;
+        applyFilter();
+      } catch (e) {
+        document.getElementById('totalCount').textContent = 'words.json 필요';
+        document.getElementById('studyHanzi').textContent = '데이터 없음';
+        document.getElementById('studyHint').textContent = '같은 폴더에 words.json 파일을 추가해 주세요.';
+      }
+    }
+
+    function applyFilter() {
+      filtered = level === '전체' ? [...allWords] : allWords.filter(w => w.level === level);
+      idx = 0;
+      renderStudy();
+      nextQuiz();
+      renderWrong();
+    }
+
+    function setLevel(lv, el) {
+      level = lv;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      applyFilter();
+    }
+
+    function setMode(m) {
+      mode = m;
+      document.querySelectorAll('.tab').forEach((t, i) => {
+        t.classList.toggle('active', ['study', 'quiz', 'wrong'][i] === m);
+      });
+      document.getElementById('studyView').classList.toggle('hidden', m !== 'study');
+      document.getElementById('quizView').classList.toggle('hidden', m !== 'quiz');
+      document.getElementById('wrongView').classList.toggle('hidden', m !== 'wrong');
+      if (m === 'wrong') renderWrong();
+    }
+
+    function renderStudy() {
+      if (!filtered.length) return;
+      const w = filtered[idx];
+      document.getElementById('studyBadge').textContent = `${w.level} · ${idx + 1}/${filtered.length}`;
+      document.getElementById('studyHanzi').textContent = w.hanzi;
+      document.getElementById('studyPinyin').textContent = w.pinyin;
+      document.getElementById('studyMeaning').textContent = w.meaning;
+      document.getElementById('studyAnswer').classList.add('hidden');
+      document.getElementById('studyHint').classList.remove('hidden');
+    }
+
+    function toggleAnswer() {
+      const ans = document.getElementById('studyAnswer');
+      const hint = document.getElementById('studyHint');
+      const show = ans.classList.contains('hidden');
+      ans.classList.toggle('hidden', !show);
+      hint.classList.toggle('hidden', show);
+    }
+
+    function nextWord() {
+      if (!filtered.length) return;
+      idx = (idx + 1) % filtered.length;
+      renderStudy();
+    }
+
+    function prevWord() {
+      if (!filtered.length) return;
+      idx = (idx - 1 + filtered.length) % filtered.length;
+      renderStudy();
+    }
+
+    function shuffleWords() {
+      for (let i = filtered.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+      }
+      idx = 0;
+      renderStudy();
+    }
+
+    function markWord(isKnown) {
+      if (!filtered.length) return;
+      const id = filtered[idx].id;
+      if (isKnown) {
+        if (!knownIds.includes(id)) knownIds.push(id);
+        wrongIds = wrongIds.filter(x => x !== id);
+      } else {
+        if (!wrongIds.includes(id)) wrongIds.push(id);
+      }
+      localStorage.setItem('hsk_known', JSON.stringify(knownIds));
+      localStorage.setItem('hsk_wrong', JSON.stringify(wrongIds));
+      nextWord();
+    }
+
+    function normalizePinyin(s) {
+      return (s || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function nextQuiz() {
+      if (!filtered.length) return;
+      quizWord = filtered[Math.floor(Math.random() * filtered.length)];
+      document.getElementById('quizBadge').textContent = `${quizWord.level} · #${quizWord.id}`;
+      document.getElementById('quizHanzi').textContent = quizWord.hanzi;
+      document.getElementById('inPinyin').value = '';
+      document.getElementById('inMeaning').value = '';
+      const box = document.getElementById('quizResult');
+      box.className = 'result-box hidden';
+      box.innerHTML = '';
+    }
+
+    function checkQuiz() {
+      if (!quizWord) return;
+      const up = normalizePinyin(document.getElementById('inPinyin').value);
+      const um = document.getElementById('inMeaning').value.trim().replace(/\s+/g, '');
+      const ansP = normalizePinyin(quizWord.pinyinPlain || quizWord.pinyin);
+      const pOk = up.length > 0 && up === ansP;
+      const mParts = quizWord.meaning.split(/[,./()~]/).map(s => s.trim().replace(/\s+/g, '')).filter(s => s.length >= 1);
+      const mOk = um.length > 0 && (quizWord.meaning.replace(/\s+/g, '').includes(um) || mParts.some(p => um.includes(p) && p.length >= 2));
+
+      const box = document.getElementById('quizResult');
+      const allOk = pOk && mOk;
+      box.className = 'result-box ' + (allOk ? 'result-ok' : 'result-bad');
+      box.innerHTML = `
+        <strong>${allOk ? '정답입니다! 🎉' : '아쉬워요! 다시 확인해 보세요.'}</strong><br>
+        병음: <b>${quizWord.pinyin}</b> (${pOk ? '정답' : '오답'})<br>
+        뜻: <b>${quizWord.meaning}</b> (${mOk ? '정답' : '오답'})
+      `;
+      if (!allOk) {
+        if (!wrongIds.includes(quizWord.id)) wrongIds.push(quizWord.id);
+      } else {
+        wrongIds = wrongIds.filter(x => x !== quizWord.id);
+      }
+      localStorage.setItem('hsk_wrong', JSON.stringify(wrongIds));
+    }
+
+    function renderWrong() {
+      const el = document.getElementById('wrongList');
+      const items = allWords.filter(w => wrongIds.includes(w.id));
+      if (!items.length) {
+        el.innerHTML = '<div class="card"><div class="meaning">저장된 오답이 없습니다!</div></div>';
+        return;
+      }
+      el.innerHTML = items.map(w => `
+        <div class="list-item">
+          <div>
+            <div class="list-hanzi">${w.hanzi} <span style="font-size:14px;color:#2563eb;font-weight:500;">${w.pinyin}</span></div>
+            <div class="list-sub">[${w.level}] ${w.meaning}</div>
+          </div>
+          <button class="chip" onclick="removeWrong(${w.id})">삭제</button>
+        </div>
+      `).join('');
+    }
+
+    function removeWrong(id) {
+      wrongIds = wrongIds.filter(x => x !== id);
+      localStorage.setItem('hsk_wrong', JSON.stringify(wrongIds));
+      renderWrong();
+    }
+
+    loadWords();
+  </script>
+</body>
+</html>
