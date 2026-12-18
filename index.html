@@ -226,20 +226,6 @@
         <button class="chip" data-type="tone" onclick="setFilter('tone','3',this)">3성</button>
         <button class="chip" data-type="tone" onclick="setFilter('tone','4',this)">4성</button>
       </div>
-      <div class="filter-row">
-        <span class="filter-label">부수</span>
-        <button class="chip active" data-type="rad" onclick="setFilter('rad','전체',this)">전체</button>
-        <button class="chip" data-type="rad" onclick="setFilter('rad','扌',this)">扌(손)</button>
-        <button class="chip" data-type="rad" onclick="setFilter('rad','氵',this)">氵(물)</button>
-        <button class="chip" data-type="rad" onclick="setFilter('rad','亻',this)">亻(사람)</button>
-        <button class="chip" data-type="rad" onclick="setFilter('rad','讠',this)">讠(말)</button>
-        <button class="chip" data-type="rad" onclick="setFilter('rad','灬',this)">灬(불)</button>
-        <button class="chip" data-type="rad" onclick="setFilter('rad','辶',this)">辶(길)</button>
-        <button class="chip" data-type="rad" onclick="setFilter('rad','口',this)">口(입)</button>
-        <button class="chip" data-type="rad" onclick="setFilter('rad','心',this)">心/忄</button>
-        <button class="chip" data-type="rad" onclick="setFilter('rad','木',this)">木(나무)</button>
-        <button class="chip" data-type="rad" onclick="setFilter('rad','기타',this)">기타</button>
-      </div>
     </div>
 
     <!-- 단어장 (나열형) -->
@@ -275,17 +261,17 @@
   <script>
     // 여기에 단어를 추가/확장하면 words.json 없이도 100% 무조건 뜹니다!
     const WORDS = [
-      { id: 1, level: "3급", hanzi: "阿姨", pinyin: "ā yí", rad: "기타", meaning: "아주머니, 아줌마, 이모" },
-      { id: 2, level: "3급", hanzi: "啊", pinyin: "a", rad: "口", meaning: "문장 끝에 쓰여 의문·감탄·찬탄을 나타냄" },
-      { id: 3, level: "3급", hanzi: "矮", pinyin: "ǎi", rad: "기타", meaning: "(키가) 작다" },
-      { id: 4, level: "1급", hanzi: "爱", pinyin: "ài", rad: "心", meaning: "~하기 좋아하다, 사랑하다" },
-      { id: 5, level: "3급", hanzi: "爱好", pinyin: "ài hào", rad: "心", meaning: "취미, 애호, ~하기를 즐기다" },
-      { id: 6, level: "4급", hanzi: "爱情", pinyin: "ài qíng", rad: "心", meaning: "(남녀 간의) 사랑, 애정" },
-      { id: 7, level: "3급", hanzi: "安静", pinyin: "ān jìng", rad: "기타", meaning: "조용하다, 잠잠하다, 고요하다" },
-      { id: 8, level: "4급", hanzi: "安排", pinyin: "ān pái", rad: "扌", meaning: "(일·계획 등을) 안배하다, 일을 처리하다" },
-      { id: 9, level: "4급", hanzi: "安全", pinyin: "ān quán", rad: "기타", meaning: "안전하다" },
-      { id: 10, level: "4급", hanzi: "按时", pinyin: "àn shí", rad: "扌", meaning: "제때에, 시간에 맞추어" },
-      { id: 11, level: "4급", hanzi: "按照", pinyin: "àn zhào", rad: "灬", meaning: "~에 따라" },
+      { id: 1, level: "3급", hanzi: "阿姨", pinyin: "ā yí", meaning: "아주머니, 아줌마, 이모" },
+      { id: 2, level: "3급", hanzi: "啊", pinyin: "a", meaning: "문장 끝에 쓰여 의문·감탄·찬탄을 나타냄" },
+      { id: 3, level: "3급", hanzi: "矮", pinyin: "ǎi", meaning: "(키가) 작다" },
+      { id: 4, level: "1급", hanzi: "爱", pinyin: "ài", meaning: "~하기 좋아하다, 사랑하다" },
+      { id: 5, level: "3급", hanzi: "爱好", pinyin: "ài hào", meaning: "취미, 애호, ~하기를 즐기다" },
+      { id: 6, level: "4급", hanzi: "爱情", pinyin: "ài qíng", meaning: "(남녀 간의) 사랑, 애정" },
+      { id: 7, level: "3급", hanzi: "安静", pinyin: "ān jìng", meaning: "조용하다, 잠잠하다, 고요하다" },
+      { id: 8, level: "4급", hanzi: "安排", pinyin: "ān pái", meaning: "(일·계획 등을) 안배하다, 일을 처리하다" },
+      { id: 9, level: "4급", hanzi: "安全", pinyin: "ān quán", meaning: "안전하다" },
+      { id: 10, level: "4급", hanzi: "按时", pinyin: "àn shí", meaning: "제때에, 시간에 맞추어" },
+      { id: 11, level: "4급", hanzi: "按照", pinyin: "àn zhào", meaning: "~에 따라" },
       { id: 12, level: "1급", hanzi: "八", pinyin: "bā", meaning: "8, 여덟" },
       { id: 13, level: "3급", hanzi: "把", pinyin: "bǎ", meaning: "~를 [처리의 결과를 나타냄], 개 [손잡이가 있는 사물을 세는 단위]" },
       { id: 14, level: "1급", hanzi: "爸爸", pinyin: "bàba", meaning: "아빠, 아버지" },
@@ -1478,7 +1464,7 @@
     ];
 
     let mode = 'list';
-    let filters = { lv: '전체', tone: '전체', rad: '전체' };
+    let filters = { lv: '전체', tone: '전체' };
     let filtered = [...WORDS];
     let quizWord = null;
     let wrongIds = JSON.parse(localStorage.getItem('hsk_wrong') || '[]');
@@ -1491,7 +1477,6 @@
       return '0';
     }
 
-    // 글자별·성조별 색 입히기
     function colorizeHanzi(hanzi, pinyin) {
       const syls = pinyin.trim().split(/\s+/);
       const chars = [...hanzi];
@@ -1520,7 +1505,6 @@
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       filtered = WORDS.filter(w => {
         if (filters.lv !== '전체' && w.level !== filters.lv) return false;
-        if (filters.rad !== '전체' && w.rad !== filters.rad) return false;
         if (filters.tone !== '전체') {
           const tones = w.pinyin.split(/\s+/).map(getTone);
           if (!tones.includes(filters.tone)) return false;
@@ -1547,7 +1531,6 @@
           </div>
           <div class="w-meta">
             <span class="badge">${w.level}</span>
-            <span class="badge badge-rad">${w.rad}</span>
             ${extraHtml}
           </div>
         </div>`;
@@ -1575,7 +1558,7 @@
     function nextQuiz() {
       if (!filtered.length) return;
       quizWord = filtered[Math.floor(Math.random() * filtered.length)];
-      document.getElementById('quizBadge').textContent = `${quizWord.level} · 부수: ${quizWord.rad}`;
+      document.getElementById('quizBadge').textContent = quizWord.level;
       document.getElementById('quizHanzi').textContent = quizWord.hanzi;
       document.getElementById('inPinyin').value = '';
       document.getElementById('inMeaning').value = '';
