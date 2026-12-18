@@ -6,15 +6,17 @@
   <title>HSK 1~4급 단어장</title>
   <style>
     :root {
-      --bg: #f6f7fb;
+      --bg: #f4f6fb;
       --card: #ffffff;
       --primary: #2563eb;
-      --primary-light: #dbeafe;
       --text: #111827;
       --sub: #6b7280;
-      --ok: #16a34a;
-      --bad: #dc2626;
       --border: #e5e7eb;
+      --t1: #e11d48; /* 1성: 빨강 */
+      --t2: #d97706; /* 2성: 주황 */
+      --t3: #16a34a; /* 3성: 초록 */
+      --t4: #2563eb; /* 4성: 파랑 */
+      --t0: #6b7280; /* 경성: 회색 */
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -22,38 +24,37 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
+      padding-bottom: 40px;
     }
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 12px 14px 10px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
-    .title-row {
+    .top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    h1 { font-size: 18px; margin: 0; }
-    .count { font-size: 13px; color: var(--sub); font-weight: 600; }
+    h1 { font-size: 17px; margin: 0; font-weight: 800; }
+    .count { font-size: 12px; color: var(--sub); font-weight: 600; }
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 6px;
+      margin-bottom: 8px;
     }
     .tab {
       border: 1px solid var(--border);
       background: #f9fafb;
       padding: 8px 4px;
       border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--sub);
       cursor: pointer;
     }
@@ -62,363 +63,1542 @@
       color: #fff;
       border-color: var(--primary);
     }
-    main {
-      flex: 1;
-      padding: 16px;
-      max-width: 520px;
-      width: 100%;
-      margin: 0 auto;
+    .legend {
+      display: flex;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      justify-content: center;
+      padding-top: 2px;
     }
-    .filters {
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .filter-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 8px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .filter-row {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 8px;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+      align-items: center;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sub);
+      white-space: nowrap;
+      margin-right: 2px;
     }
     .chip {
       border: 1px solid var(--border);
-      background: var(--card);
-      padding: 6px 12px;
+      background: #f9fafb;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
+      font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
     }
     .chip.active {
-      background: var(--primary-light);
+      background: #dbeafe;
       color: var(--primary);
       border-color: var(--primary);
-      font-weight: 600;
     }
+    /* 리스트형 단어장 */
+    .word-list { display: flex; flex-direction: column; gap: 8px; }
+    .word-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .w-left { flex: 1; }
+    .w-hanzi { font-size: 24px; font-weight: 800; letter-spacing: 1px; line-height: 1.2; }
+    .w-pinyin { font-size: 15px; font-weight: 700; margin: 3px 0; }
+    .w-meaning { font-size: 13px; color: #374151; line-height: 1.4; }
+    .w-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #374151;
+      white-space: nowrap;
+    }
+    .badge-rad { background: #fef3c7; color: #92400e; }
+    .t1 { color: var(--t1); }
+    .t2 { color: var(--t2); }
+    .t3 { color: var(--t3); }
+    .t4 { color: var(--t4); }
+    .t0 { color: var(--t0); }
+    /* 퀴즈 */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 28px 20px;
+      padding: 24px 18px;
       text-align: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-      margin-bottom: 14px;
-    }
-    .badge {
-      display: inline-block;
-      background: #f3f4f6;
-      color: #374151;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .hanzi {
-      font-size: 48px;
-      font-weight: 700;
-      margin: 10px 0 14px;
-      letter-spacing: 2px;
-    }
-    .pinyin {
-      font-size: 22px;
-      color: var(--primary);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .meaning {
-      font-size: 17px;
-      color: #374151;
-      line-height: 1.5;
-    }
-    .hint {
-      font-size: 13px;
-      color: var(--sub);
-      margin-top: 16px;
-    }
-    .hidden { display: none !important; }
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    button.btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    button.btn-ok {
-      background: #dcfce7;
-      color: var(--ok);
-      border-color: #86efac;
-    }
-    button.btn-bad {
-      background: #fee2e2;
-      color: var(--bad);
-      border-color: #fca5a5;
-    }
-    .input-group {
-      text-align: left;
       margin-bottom: 12px;
     }
-    .input-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--sub);
-      margin-bottom: 6px;
-    }
+    .quiz-hanzi { font-size: 46px; font-weight: 800; margin: 12px 0 18px; }
+    .input-group { text-align: left; margin-bottom: 12px; }
+    .input-group label { display: block; font-size: 12px; font-weight: 700; color: var(--sub); margin-bottom: 5px; }
     .input-group input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      font-size: 16px;
-      outline: none;
+      width: 100%; padding: 12px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 16px; outline: none;
     }
-    .input-group input:focus {
-      border-color: var(--primary);
+    .input-group input:focus { border-color: var(--primary); }
+    .btn {
+      width: 100%; padding: 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); font-size: 15px; font-weight: 700; cursor: pointer;
     }
-    .result-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      text-align: left;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-    .result-ok { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
-    .result-bad { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
-    .list-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .list-hanzi { font-size: 20px; font-weight: 700; }
-    .list-sub { font-size: 13px; color: var(--sub); margin-top: 2px; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .result-box { margin-top: 14px; padding: 12px; border-radius: 12px; text-align: left; font-size: 14px; line-height: 1.6; }
+    .ok { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+    .bad { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <header>
-    <div class="title-row">
+    <div class="top-row">
       <h1>HSK 1~4급 단어장</h1>
-      <span class="count" id="totalCount">불러오는 중...</span>
+      <span class="count" id="countText">0단어</span>
     </div>
     <div class="tabs">
-      <button class="tab active" onclick="setMode('study')">단어 암기</button>
+      <button class="tab active" onclick="setMode('list')">단어장</button>
       <button class="tab" onclick="setMode('quiz')">퀴즈</button>
       <button class="tab" onclick="setMode('wrong')">오답노트</button>
+    </div>
+    <div class="legend">
+      <span class="t1">● 1성 (ā)</span>
+      <span class="t2">● 2성 (á)</span>
+      <span class="t3">● 3성 (ǎ)</span>
+      <span class="t4">● 4성 (à)</span>
+      <span class="t0">● 경성</span>
     </div>
   </header>
 
   <main>
-    <div class="filters" id="filters">
-      <button class="chip active" onclick="setLevel('전체', this)">전체</button>
-      <button class="chip" onclick="setLevel('1급', this)">1급</button>
-      <button class="chip" onclick="setLevel('2급', this)">2급</button>
-      <button class="chip" onclick="setLevel('3급', this)">3급</button>
-      <button class="chip" onclick="setLevel('4급', this)">4급</button>
+    <div class="filter-panel">
+      <input id="searchInput" class="search-box" type="text" placeholder="한자, 병음, 뜻 검색..." oninput="applyFilter()" />
+      <div class="filter-row">
+        <span class="filter-label">급수</span>
+        <button class="chip active" data-type="lv" onclick="setFilter('lv','전체',this)">전체</button>
+        <button class="chip" data-type="lv" onclick="setFilter('lv','1급',this)">1급</button>
+        <button class="chip" data-type="lv" onclick="setFilter('lv','2급',this)">2급</button>
+        <button class="chip" data-type="lv" onclick="setFilter('lv','3급',this)">3급</button>
+        <button class="chip" data-type="lv" onclick="setFilter('lv','4급',this)">4급</button>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">성조</span>
+        <button class="chip active" data-type="tone" onclick="setFilter('tone','전체',this)">전체</button>
+        <button class="chip" data-type="tone" onclick="setFilter('tone','1',this)">1성</button>
+        <button class="chip" data-type="tone" onclick="setFilter('tone','2',this)">2성</button>
+        <button class="chip" data-type="tone" onclick="setFilter('tone','3',this)">3성</button>
+        <button class="chip" data-type="tone" onclick="setFilter('tone','4',this)">4성</button>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">부수</span>
+        <button class="chip active" data-type="rad" onclick="setFilter('rad','전체',this)">전체</button>
+        <button class="chip" data-type="rad" onclick="setFilter('rad','扌',this)">扌(손)</button>
+        <button class="chip" data-type="rad" onclick="setFilter('rad','氵',this)">氵(물)</button>
+        <button class="chip" data-type="rad" onclick="setFilter('rad','亻',this)">亻(사람)</button>
+        <button class="chip" data-type="rad" onclick="setFilter('rad','讠',this)">讠(말)</button>
+        <button class="chip" data-type="rad" onclick="setFilter('rad','灬',this)">灬(불)</button>
+        <button class="chip" data-type="rad" onclick="setFilter('rad','辶',this)">辶(길)</button>
+        <button class="chip" data-type="rad" onclick="setFilter('rad','口',this)">口(입)</button>
+        <button class="chip" data-type="rad" onclick="setFilter('rad','心',this)">心/忄</button>
+        <button class="chip" data-type="rad" onclick="setFilter('rad','木',this)">木(나무)</button>
+        <button class="chip" data-type="rad" onclick="setFilter('rad','기타',this)">기타</button>
+      </div>
     </div>
 
-    <!-- 단어 암기 모드 -->
-    <section id="studyView">
-      <div class="card" onclick="toggleAnswer()">
-        <div class="badge" id="studyBadge">1급 · #1</div>
-        <div class="hanzi" id="studyHanzi">-</div>
-        <div id="studyAnswer" class="hidden">
-          <div class="pinyin" id="studyPinyin">-</div>
-          <div class="meaning" id="studyMeaning">-</div>
-        </div>
-        <div class="hint" id="studyHint">카드를 터치하면 병음과 뜻이 보입니다</div>
-      </div>
-      <div class="btn-row">
-        <button class="btn" onclick="prevWord()">← 이전</button>
-        <button class="btn btn-primary" onclick="nextWord()">다음 →</button>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-bad" onclick="markWord(false)">헷갈림 (오답저장)</button>
-        <button class="btn btn-ok" onclick="markWord(true)">외웠음</button>
-      </div>
-      <button class="btn" onclick="shuffleWords()">순서 섞기</button>
+    <!-- 단어장 (나열형) -->
+    <section id="listView">
+      <div class="word-list" id="wordList"></div>
     </section>
 
-    <!-- 퀴즈 모드 -->
+    <!-- 퀴즈 -->
     <section id="quizView" class="hidden">
       <div class="card">
-        <div class="badge" id="quizBadge">퀴즈</div>
-        <div class="hanzi" id="quizHanzi">-</div>
+        <div class="badge" id="quizBadge">-</div>
+        <div class="quiz-hanzi" id="quizHanzi">-</div>
         <div class="input-group">
-          <label for="inPinyin">한어병음 (성조 기호 없이 입력 가능)</label>
-          <input id="inPinyin" type="text" placeholder="예: ayi" autocomplete="off" autocapitalize="none" />
+          <label>한어병음 (성조 기호 없이 입력 가능)</label>
+          <input id="inPinyin" type="text" placeholder="예: anpai" autocomplete="off" autocapitalize="none" />
         </div>
         <div class="input-group">
-          <label for="inMeaning">뜻 (핵심 단어만 입력해도 정답)</label>
-          <input id="inMeaning" type="text" placeholder="예: 아주머니" autocomplete="off" />
+          <label>뜻 (핵심 단어만 입력해도 정답)</label>
+          <input id="inMeaning" type="text" placeholder="예: 안배하다" autocomplete="off" />
         </div>
-        <button class="btn btn-primary" id="checkBtn" onclick="checkQuiz()">정답 확인</button>
+        <button class="btn btn-primary" onclick="checkQuiz()">정답 확인</button>
         <div id="quizResult" class="result-box hidden"></div>
       </div>
       <button class="btn" onclick="nextQuiz()">다음 문제 →</button>
     </section>
 
-    <!-- 오답 노트 -->
+    <!-- 오답노트 -->
     <section id="wrongView" class="hidden">
-      <div id="wrongList"></div>
+      <div class="word-list" id="wrongList"></div>
     </section>
   </main>
 
   <script>
-    let allWords = [];
-    let filtered = [];
-    let mode = 'study';
-    let level = '전체';
-    let idx = 0;
+    // 여기에 단어를 추가/확장하면 words.json 없이도 100% 무조건 뜹니다!
+    const WORDS = [
+      { id: 1, level: "3급", hanzi: "阿姨", pinyin: "ā yí", rad: "기타", meaning: "아주머니, 아줌마, 이모" },
+      { id: 2, level: "3급", hanzi: "啊", pinyin: "a", rad: "口", meaning: "문장 끝에 쓰여 의문·감탄·찬탄을 나타냄" },
+      { id: 3, level: "3급", hanzi: "矮", pinyin: "ǎi", rad: "기타", meaning: "(키가) 작다" },
+      { id: 4, level: "1급", hanzi: "爱", pinyin: "ài", rad: "心", meaning: "~하기 좋아하다, 사랑하다" },
+      { id: 5, level: "3급", hanzi: "爱好", pinyin: "ài hào", rad: "心", meaning: "취미, 애호, ~하기를 즐기다" },
+      { id: 6, level: "4급", hanzi: "爱情", pinyin: "ài qíng", rad: "心", meaning: "(남녀 간의) 사랑, 애정" },
+      { id: 7, level: "3급", hanzi: "安静", pinyin: "ān jìng", rad: "기타", meaning: "조용하다, 잠잠하다, 고요하다" },
+      { id: 8, level: "4급", hanzi: "安排", pinyin: "ān pái", rad: "扌", meaning: "(일·계획 등을) 안배하다, 일을 처리하다" },
+      { id: 9, level: "4급", hanzi: "安全", pinyin: "ān quán", rad: "기타", meaning: "안전하다" },
+      { id: 10, level: "4급", hanzi: "按时", pinyin: "àn shí", rad: "扌", meaning: "제때에, 시간에 맞추어" },
+      { id: 11, level: "4급", hanzi: "按照", pinyin: "àn zhào", rad: "灬", meaning: "~에 따라" },
+      { id: 12, level: "1급", hanzi: "八", pinyin: "bā", meaning: "8, 여덟" },
+      { id: 13, level: "3급", hanzi: "把", pinyin: "bǎ", meaning: "~를 [처리의 결과를 나타냄], 개 [손잡이가 있는 사물을 세는 단위]" },
+      { id: 14, level: "1급", hanzi: "爸爸", pinyin: "bàba", meaning: "아빠, 아버지" },
+      { id: 15, level: "2급", hanzi: "吧", pinyin: "ba", meaning: "~하자 [상의·제의·청유·기대·명령 등의 어기를 나타냄], ~지? [가늠·추측의 어기를 나타냄]" },
+      { id: 16, level: "2급", hanzi: "白", pinyin: "bái", meaning: "희다, 하얗다, 헛되이" },
+      { id: 17, level: "2급", hanzi: "百", pinyin: "bǎi", meaning: "100, 백" },
+      { id: 18, level: "4급", hanzi: "百分之", pinyin: "bǎi fēn zhī", meaning: "퍼센트(%), 백 분의" },
+      { id: 19, level: "3급", hanzi: "班", pinyin: "bān", meaning: "조, 그룹, 반" },
+      { id: 20, level: "3급", hanzi: "搬", pinyin: "bān", meaning: "(무거운 물건을) 옮기다, 운반하다, 이사하다" },
+      { id: 21, level: "3급", hanzi: "办法", pinyin: "bànfǎ", meaning: "방법, 수단, 방식" },
+      { id: 22, level: "3급", hanzi: "办公室", pinyin: "bàngōngshì", meaning: "사무실, 오피스" },
+      { id: 23, level: "3급", hanzi: "半", pinyin: "bàn", meaning: "절반, 2분의 1" },
+      { id: 24, level: "3급", hanzi: "帮忙", pinyin: "bāngmáng", meaning: "도움을 주다, 일(손)을 돕다" },
+      { id: 25, level: "2급", hanzi: "帮助", pinyin: "bāngzhù", meaning: "돕다, 원조하다, 도움" },
+      { id: 26, level: "4급", hanzi: "棒", pinyin: "bàng", meaning: "(체력·능력이) 강하다" },
+      { id: 27, level: "3급", hanzi: "包", pinyin: "bāo", meaning: "포장하다, (종이나 얇은 것으로) 싸다, 싸매다, 가방" },
+      { id: 28, level: "4급", hanzi: "包子", pinyin: "bāozi", meaning: "(소가 든) 찐빵, 빠오즈" },
+      { id: 29, level: "3급", hanzi: "饱", pinyin: "bǎo", meaning: "배부르다" },
+      { id: 30, level: "4급", hanzi: "保护", pinyin: "bǎohù", meaning: "보호하다" },
+      { id: 31, level: "4급", hanzi: "保证", pinyin: "bǎozhèng", meaning: "보증하다, 담보하다" },
+      { id: 32, level: "4급", hanzi: "报名", pinyin: "bàomíng", meaning: "신청하다, 등록하다" },
+      { id: 33, level: "2급", hanzi: "报纸", pinyin: "bàozhǐ", meaning: "신문" },
+      { id: 34, level: "4급", hanzi: "抱", pinyin: "bào", meaning: "안다, 포옹하다" },
+      { id: 35, level: "4급", hanzi: "抱歉", pinyin: "bàoqiàn", meaning: "미안해하다, 미안하게 생각하다" },
+      { id: 36, level: "1급", hanzi: "杯子", pinyin: "bēizi", meaning: "컵, 잔" },
+      { id: 37, level: "3급", hanzi: "北方", pinyin: "běifāng", meaning: "북쪽, 북방" },
+      { id: 38, level: "1급", hanzi: "北京", pinyin: "Běijīng", meaning: "고유 베이징" },
+      { id: 39, level: "4급", hanzi: "倍", pinyin: "bèi", meaning: "배, 배수, 곱절" },
+      { id: 40, level: "3급", hanzi: "被", pinyin: "bèi", meaning: "~에게 ~를 당하다" },
+      { id: 41, level: "1급", hanzi: "本", pinyin: "běn", meaning: "권 [책을 세는 단위]" },
+      { id: 42, level: "4급", hanzi: "本来", pinyin: "běnlái", meaning: "본래, 원래" },
+      { id: 43, level: "4급", hanzi: "笨", pinyin: "bèn", meaning: "어리석다, 멍청하다" },
+      { id: 44, level: "3급", hanzi: "鼻子", pinyin: "bízi", meaning: "코" },
+      { id: 45, level: "2급", hanzi: "比", pinyin: "bǐ", meaning: "~보다, ~에 비해" },
+      { id: 46, level: "3급", hanzi: "比较", pinyin: "bǐjiào", meaning: "비교적, 상대적으로, 비교하다" },
+      { id: 47, level: "4급", hanzi: "比如", pinyin: "bǐrú", meaning: "예를 들면, 예를 들어" },
+      { id: 48, level: "3급", hanzi: "比赛", pinyin: "bǐsài", meaning: "경기, 시합" },
+      { id: 49, level: "3급", hanzi: "笔记本", pinyin: "bǐjìběn", meaning: "노트, 수첩, 노트북 컴퓨터" },
+      { id: 50, level: "3급", hanzi: "必须", pinyin: "bìxū", meaning: "반드시 ~해야 한다, 꼭 ~해야 한다" },
+      { id: 51, level: "4급", hanzi: "毕业", pinyin: "bìyè", meaning: "졸업하다, 졸업" },
+      { id: 52, level: "3급", hanzi: "变化", pinyin: "biànhuà", meaning: "변화, 변화하다" },
+      { id: 53, level: "4급", hanzi: "遍", pinyin: "biàn", meaning: "번, 차례, 회 [한 동작의 처음부터 끝까지의 전 과정을 가리킴]" },
+      { id: 54, level: "4급", hanzi: "标准", pinyin: "biāozhǔn", meaning: "기준, 표준, 잣대" },
+      { id: 55, level: "4급", hanzi: "表格", pinyin: "biǎogé", meaning: "표, 양식, 도표, 서식" },
+      { id: 56, level: "4급", hanzi: "表示", pinyin: "biǎoshì", meaning: "표하다, 표시하다, 나타내다" },
+      { id: 57, level: "4급", hanzi: "表演", pinyin: "biǎoyǎn", meaning: "공연하다, 연기하다, 공연, 연기" },
+      { id: 58, level: "4급", hanzi: "表扬", pinyin: "biǎoyáng", meaning: "칭찬하다, 표창하다" },
+      { id: 59, level: "2급", hanzi: "别", pinyin: "bié", meaning: "~하지 마라, 다른, 그 밖에" },
+      { id: 60, level: "3급", hanzi: "别人", pinyin: "biérén", meaning: "(일반적인) 남, 타인, 다른 사람" },
+      { id: 61, level: "2급", hanzi: "宾馆", pinyin: "bīnguǎn", meaning: "호텔" },
+      { id: 62, level: "3급", hanzi: "冰箱", pinyin: "bīngxiāng", meaning: "냉장고" },
+      { id: 63, level: "4급", hanzi: "饼干", pinyin: "bǐnggān", meaning: "과자, 비스킷" },
+      { id: 64, level: "4급", hanzi: "并且", pinyin: "bìngqiě", meaning: "게다가, 나아가" },
+      { id: 65, level: "4급", hanzi: "博士", pinyin: "bóshì", meaning: "박사(학위)" },
+      { id: 66, level: "1급", hanzi: "不", pinyin: "bù", meaning: "~하지 않다, ~ 아니다" },
+      { id: 67, level: "3급", hanzi: "不但A，而且B", pinyin: "búdàn A, érqiě B", meaning: "A할 뿐만 아니라 게다가 B하다" },
+      { id: 68, level: "4급", hanzi: "不得不", pinyin: "bùdébù", meaning: "어쩔 수 없이, 부득불, 반드시" },
+      { id: 69, level: "4급", hanzi: "不管", pinyin: "bùguǎn", meaning: "~을 막론하고, ~에 관계 없이" },
+      { id: 70, level: "4급", hanzi: "不过", pinyin: "búguò", meaning: "그러나, 그런데 [역접, 전환을 나타냄]" },
+      { id: 71, level: "4급", hanzi: "不仅", pinyin: "bùjǐn", meaning: "~뿐만 아니라" },
+      { id: 72, level: "1급", hanzi: "不客气", pinyin: "bú kèqi", meaning: "별말씀을요, 천만에요" },
+      { id: 73, level: "4급", hanzi: "部分", pinyin: "bùfen", meaning: "(전체 중의) 부분, 일부" },
+      { id: 74, level: "4급", hanzi: "擦", pinyin: "cā", meaning: "(천, 수건 등으로) 닦다" },
+      { id: 75, level: "4급", hanzi: "猜", pinyin: "cāi", meaning: "알아맞히다, 추측하다" },
+      { id: 76, level: "4급", hanzi: "材料", pinyin: "cáiliào", meaning: "재료, 자료, 데이터" },
+      { id: 77, level: "1급", hanzi: "菜", pinyin: "cài", meaning: "요리, 음식, 반찬, 채소" },
+      { id: 78, level: "3급", hanzi: "菜单", pinyin: "càidān", meaning: "메뉴판, 메뉴, 식단, 차림표" },
+      { id: 79, level: "4급", hanzi: "参观", pinyin: "cānguān", meaning: "참관하다, 견학하다" },
+      { id: 80, level: "3급", hanzi: "参加", pinyin: "cānjiā", meaning: "참가하다, 참여하다" },
+      { id: 81, level: "4급", hanzi: "餐厅", pinyin: "cāntīng", meaning: "식당" },
+      { id: 82, level: "3급", hanzi: "草", pinyin: "cǎo", meaning: "풀" },
+      { id: 83, level: "4급", hanzi: "厕所", pinyin: "cèsuǒ", meaning: "화장실, 변소" },
+      { id: 84, level: "3급", hanzi: "层", pinyin: "céng", meaning: "층" },
+      { id: 85, level: "1급", hanzi: "茶", pinyin: "chá", meaning: "차" },
+      { id: 86, level: "3급", hanzi: "差", pinyin: "chà", meaning: "나쁘다, 표준에 못 미치다, 부족하다, 모자라다" },
+      { id: 87, level: "4급", hanzi: "差不多", pinyin: "chàbuduō", meaning: "거의, 대체로, (시간·정도·거리 등이) 비슷하다, 큰 차이가 없다" },
+      { id: 88, level: "2급", hanzi: "长", pinyin: "cháng", meaning: "(길이·시간이) 길다" },
+      { id: 89, level: "4급", hanzi: "长城", pinyin: "Chángchéng", meaning: "고유 만리장성" },
+      { id: 90, level: "4급", hanzi: "长江", pinyin: "Chángjiāng", meaning: "고유 양쯔강, 창지앙" },
+      { id: 91, level: "4급", hanzi: "尝", pinyin: "cháng", meaning: "맛보다, 시험 삼아 먹어 보다, 시험 삼아 해 보다" },
+      { id: 92, level: "4급", hanzi: "场", pinyin: "chǎng", meaning: "차례, 회" },
+      { id: 93, level: "2급", hanzi: "唱歌", pinyin: "chàng gē", meaning: "노래 부르다" },
+      { id: 94, level: "4급", hanzi: "超过", pinyin: "chāoguò", meaning: "넘다, 초과하다, 추월하다" },
+      { id: 95, level: "3급", hanzi: "超市", pinyin: "chāoshì", meaning: "슈퍼마켓" },
+      { id: 96, level: "3급", hanzi: "衬衫", pinyin: "chènshān", meaning: "셔츠, 와이셔츠, 블라우스" },
+      { id: 97, level: "4급", hanzi: "成功", pinyin: "chénggōng", meaning: "성공하다, 이루다" },
+      { id: 98, level: "3급", hanzi: "成绩", pinyin: "chéngjì", meaning: "성적, 성과, 수확" },
+      { id: 99, level: "4급", hanzi: "成为", pinyin: "chéngwéi", meaning: "~이 되다, ~으로 되다" },
+      { id: 100, level: "4급", hanzi: "诚实", pinyin: "chéngshí", meaning: "성실하다, 진실하다, 참되다" },
+      { id: 101, level: "3급", hanzi: "城市", pinyin: "chéngshì", meaning: "도시" },
+      { id: 102, level: "4급", hanzi: "乘坐", pinyin: "chéngzuò", meaning: "(자동차·배·비행기 등을) 타다" },
+      { id: 103, level: "1급", hanzi: "吃", pinyin: "chī", meaning: "먹다" },
+      { id: 104, level: "4급", hanzi: "吃惊", pinyin: "chījīng", meaning: "놀라다" },
+      { id: 105, level: "3급", hanzi: "迟到", pinyin: "chídào", meaning: "늦게 도착하다, 지각하다" },
+      { id: 106, level: "4급", hanzi: "重新", pinyin: "chóngxīn", meaning: "다시, 재차" },
+      { id: 107, level: "4급", hanzi: "抽烟", pinyin: "chōuyān", meaning: "담배를 피우다, 흡연하다" },
+      { id: 108, level: "2급", hanzi: "出", pinyin: "chū", meaning: "나가다, 나오다, 생기다" },
+      { id: 109, level: "4급", hanzi: "出差", pinyin: "chūchāi", meaning: "(외지로) 출장 가다" },
+      { id: 110, level: "4급", hanzi: "出发", pinyin: "chūfā", meaning: "출발하다, 떠나다" },
+      { id: 111, level: "4급", hanzi: "出生", pinyin: "chūshēng", meaning: "태어나다, 출생하다" },
+      { id: 112, level: "4급", hanzi: "出现", pinyin: "chūxiàn", meaning: "나타나다, 출현하다" },
+      { id: 113, level: "1급", hanzi: "出租车", pinyin: "chūzūchē", meaning: "택시" },
+      { id: 114, level: "3급", hanzi: "除了", pinyin: "chúle", meaning: "~을 제외하고(는), ~외에 또" },
+      { id: 115, level: "4급", hanzi: "厨房", pinyin: "chúfáng", meaning: "주방, 부엌" },
+      { id: 116, level: "2급", hanzi: "穿", pinyin: "chuān", meaning: "(옷·신발 등을) 입다, 신다" },
+      { id: 117, level: "4급", hanzi: "传真", pinyin: "chuánzhēn", meaning: "팩스, 팩시밀리" },
+      { id: 118, level: "3급", hanzi: "船", pinyin: "chuán", meaning: "배, 선박" },
+      { id: 119, level: "4급", hanzi: "窗户", pinyin: "chuānghu", meaning: "창문, 창" },
+      { id: 120, level: "3급", hanzi: "春", pinyin: "chūn", meaning: "봄" },
+      { id: 121, level: "3급", hanzi: "词典", pinyin: "cídiǎn", meaning: "사전" },
+      { id: 122, level: "4급", hanzi: "词语", pinyin: "cíyǔ", meaning: "어휘, 글자" },
+      { id: 123, level: "2급", hanzi: "次", pinyin: "cì", meaning: "번, 차례, 회" },
+      { id: 124, level: "3급", hanzi: "聪明", pinyin: "cōngming", meaning: "똑똑하다, 총명하다" },
+      { id: 125, level: "2급", hanzi: "从", pinyin: "cóng", meaning: "~에서, ~부터, ~을" },
+      { id: 126, level: "4급", hanzi: "从来", pinyin: "cónglái", meaning: "(과거부터) 지금까지, 여태껏, 이제까지" },
+      { id: 127, level: "4급", hanzi: "粗心", pinyin: "cūxīn", meaning: "부주의하다, 세심하지 못하다, 소홀하다" },
+      { id: 128, level: "4급", hanzi: "存", pinyin: "cún", meaning: "저금하다, 맡기다, 보관하다" },
+      { id: 129, level: "2급", hanzi: "错", pinyin: "cuò", meaning: "잘못하다, 틀리다" },
+      { id: 130, level: "4급", hanzi: "错误", pinyin: "cuòwù", meaning: "잘못, 착오" },
+      { id: 131, level: "4급", hanzi: "答案", pinyin: "dá'àn", meaning: "답, 답안, 해답" },
+      { id: 132, level: "4급", hanzi: "打扮", pinyin: "dǎban", meaning: "화장하다, 단장하다, 꾸미다" },
+      { id: 133, level: "1급", hanzi: "打电话", pinyin: "dǎ diànhuà", meaning: "전화하다" },
+      { id: 134, level: "2급", hanzi: "打篮球", pinyin: "dǎ lánqiú", meaning: "농구 하다" },
+      { id: 135, level: "4급", hanzi: "打扰", pinyin: "dǎrǎo", meaning: "방해하다, 폐를 끼치다" },
+      { id: 136, level: "3급", hanzi: "打扫", pinyin: "dǎsǎo", meaning: "청소하다" },
+      { id: 137, level: "3급", hanzi: "打算", pinyin: "dǎsuàn", meaning: "계획하다" },
+      { id: 138, level: "4급", hanzi: "打印", pinyin: "dǎyìn", meaning: "(프린터로) 인쇄하다, 프린트하다" },
+      { id: 139, level: "4급", hanzi: "打招呼", pinyin: "dǎ zhāohu", meaning: "(말이나 행동으로) 인사하다" },
+      { id: 140, level: "4급", hanzi: "打折", pinyin: "dǎzhé", meaning: "세일하다, 가격을 깎다, 디스카운트하다" },
+      { id: 141, level: "4급", hanzi: "打针", pinyin: "dǎzhēn", meaning: "주사를 놓다, 주사를 맞다" },
+      { id: 142, level: "1급", hanzi: "大", pinyin: "dà", meaning: "(부피·면적 등이) 크다, 넓다, (나이가) 많다" },
+      { id: 143, level: "4급", hanzi: "大概", pinyin: "dàgài", meaning: "대략, 대개, 아마도" },
+      { id: 144, level: "2급", hanzi: "大家", pinyin: "dàjiā", meaning: "모두, 여러분, 다들" },
+      { id: 145, level: "4급", hanzi: "大使馆", pinyin: "dàshǐguǎn", meaning: "대사관" },
+      { id: 146, level: "4급", hanzi: "大约", pinyin: "dàyuē", meaning: "대략, 대충" },
+      { id: 147, level: "4급", hanzi: "大夫", pinyin: "dàifu", meaning: "의사" },
+      { id: 148, level: "3급", hanzi: "带", pinyin: "dài", meaning: "(몸에) 휴대하다, 지니다, 데리다, 이끌다" },
+      { id: 149, level: "4급", hanzi: "戴", pinyin: "dài", meaning: "쓰다, 착용하다, 차다, 끼다, 달다" },
+      { id: 150, level: "3급", hanzi: "担心", pinyin: "dānxīn", meaning: "걱정하다, 염려하다" },
+      { id: 151, level: "3급", hanzi: "蛋糕", pinyin: "dàngāo", meaning: "케이크, 카스텔라" },
+      { id: 152, level: "4급", hanzi: "当", pinyin: "dāng", meaning: "~이 되다, 맡다, 바로 그때, 바로 그곳 [바로 그 시간이나 장소를 가리킴]" },
+      { id: 153, level: "3급", hanzi: "当然", pinyin: "dāngrán", meaning: "당연히, 물론" },
+      { id: 154, level: "4급", hanzi: "当时", pinyin: "dāngshí", meaning: "당시, 그때" },
+      { id: 155, level: "4급", hanzi: "刀", pinyin: "dāo", meaning: "칼" },
+      { id: 156, level: "4급", hanzi: "导游", pinyin: "dǎoyóu", meaning: "관광 가이드" },
+      { id: 157, level: "2급", hanzi: "到", pinyin: "dào", meaning: "도착하다, 도달하다, [동사 뒤에 보어로 쓰여 동작이 목적에 도달했거나 결과가 있음을 나타냄]" },
+      { id: 158, level: "4급", hanzi: "到处", pinyin: "dàochù", meaning: "도처, 곳곳" },
+      { id: 159, level: "4급", hanzi: "到底", pinyin: "dàodǐ", meaning: "도대체, 끝까지 ~하다" },
+      { id: 160, level: "4급", hanzi: "倒", pinyin: "dào / dǎo", meaning: "버리다 / 넘어지다, 자빠지다" },
+      { id: 161, level: "4급", hanzi: "道歉", pinyin: "dàoqiàn", meaning: "사과하다, 사죄하다" },
+      { id: 162, level: "4급", hanzi: "得意", pinyin: "déyì", meaning: "대단히 만족하다, 득의하다" },
+      { id: 163, level: "3급", hanzi: "地", pinyin: "de", meaning: "관형어 단어나 구 뒤에 쓰여 부사어로 만들어 줌" },
+      { id: 164, level: "1급", hanzi: "的", pinyin: "de", meaning: "~의 (것), ~한(것)" },
+      { id: 165, level: "2급", hanzi: "得", pinyin: "de", meaning: "[동사나 형용사 뒤에 쓰여 결과나 정도를 나타내는 보어와 연결시킴]" },
+      { id: 166, level: "4급", hanzi: "得", pinyin: "děi / dé", meaning: "조동사 ~해야 한다 / (병을) 얻다, 얻다, 획득하다" },
+      { id: 167, level: "3급", hanzi: "灯", pinyin: "dēng", meaning: "등, 등롱, 램프" },
+      { id: 168, level: "4급", hanzi: "登机牌", pinyin: "dēngjīpái", meaning: "탑승권" },
+      { id: 169, level: "4급", hanzi: "等", pinyin: "děng", meaning: "등, 따위" },
+      { id: 170, level: "2급", hanzi: "等", pinyin: "děng", meaning: "기다리다" },
+      { id: 171, level: "4급", hanzi: "低", pinyin: "dī", meaning: "(높이, 등급이) 낮다" },
+      { id: 172, level: "4급", hanzi: "底", pinyin: "dǐ", meaning: "밑, 바닥" },
+      { id: 173, level: "4급", hanzi: "地点", pinyin: "dìdiǎn", meaning: "장소, 지점, 위치" },
+      { id: 174, level: "3급", hanzi: "地方", pinyin: "dìfang", meaning: "곳, 장소" },
+      { id: 175, level: "4급", hanzi: "地球", pinyin: "dìqiú", meaning: "지구" },
+      { id: 176, level: "3급", hanzi: "地铁", pinyin: "dìtiě", meaning: "지하철" },
+      { id: 177, level: "3급", hanzi: "地图", pinyin: "dìtú", meaning: "지도" },
+      { id: 178, level: "4급", hanzi: "地址", pinyin: "dìzhǐ", meaning: "주소, 소재지" },
+      { id: 179, level: "2급", hanzi: "弟弟", pinyin: "dìdi", meaning: "남동생" },
+      { id: 180, level: "2급", hanzi: "第一", pinyin: "dì yī", meaning: "제1, 최초, 맨 처음" },
+      { id: 181, level: "1급", hanzi: "点", pinyin: "diǎn", meaning: "시 [시간을 세는 단위], 약간, 조금, 주문하다" },
+      { id: 182, level: "1급", hanzi: "电脑", pinyin: "diànnǎo", meaning: "컴퓨터" },
+      { id: 183, level: "1급", hanzi: "电视", pinyin: "diànshì", meaning: "텔레비전" },
+      { id: 184, level: "3급", hanzi: "电梯", pinyin: "diàntī", meaning: "엘리베이터" },
+      { id: 185, level: "1급", hanzi: "电影", pinyin: "diànyǐng", meaning: "영화" },
+      { id: 186, level: "3급", hanzi: "电子邮件", pinyin: "diànzǐ yóujiàn", meaning: "이메일, 전자우편" },
+      { id: 187, level: "4급", hanzi: "调查", pinyin: "diàochá", meaning: "조사, (현장에서) 조사하다" },
+      { id: 188, level: "4급", hanzi: "掉", pinyin: "diào", meaning: "떨어지다, 떨어뜨리다, 빠뜨리다" },
+      { id: 189, level: "4급", hanzi: "丢", pinyin: "diū", meaning: "잃어버리다, 잃다, 분실하다" },
+      { id: 190, level: "3급", hanzi: "东", pinyin: "dōng", meaning: "동, 동쪽" },
+      { id: 191, level: "1급", hanzi: "东西", pinyin: "dōngxi", meaning: "(구체적인·추상적인) 물건, 것, 사물" },
+      { id: 192, level: "3급", hanzi: "冬", pinyin: "dōng", meaning: "겨울" },
+      { id: 193, level: "2급", hanzi: "懂", pinyin: "dǒng", meaning: "알다, 이해하다" },
+      { id: 194, level: "3급", hanzi: "动物", pinyin: "dòngwù", meaning: "동물" },
+      { id: 195, level: "4급", hanzi: "动作", pinyin: "dòngzuò", meaning: "동작, 행동" },
+      { id: 196, level: "1급", hanzi: "都", pinyin: "dōu", meaning: "모두, 다, ~조차도, 이미, 벌써" },
+      { id: 197, level: "1급", hanzi: "读", pinyin: "dú", meaning: "읽다" },
+      { id: 198, level: "4급", hanzi: "堵车", pinyin: "dǔchē", meaning: "차가 막히다, 교통이 꽉 막히다" },
+      { id: 199, level: "4급", hanzi: "肚子", pinyin: "dùzi", meaning: "(사람이나 동물의) 배" },
+      { id: 200, level: "3급", hanzi: "短", pinyin: "duǎn", meaning: "(공간적 거리나 시간이) 짧다" },
+      { id: 201, level: "4급", hanzi: "短信", pinyin: "duǎnxìn", meaning: "문자 메시지, 짧은 편지" },
+      { id: 202, level: "3급", hanzi: "段", pinyin: "duàn", meaning: "(한)동안, 얼마간, 단락, 토막" },
+      { id: 203, level: "3급", hanzi: "锻炼", pinyin: "duànliàn", meaning: "(몸을) 단련하다" },
+      { id: 204, level: "2급", hanzi: "对", pinyin: "duì", meaning: "맞다, 옳다, 짝, 쌍" },
+      { id: 205, level: "2급", hanzi: "对", pinyin: "duì", meaning: "~에게, ~에 대하여" },
+      { id: 206, level: "1급", hanzi: "对不起", pinyin: "duìbuqǐ", meaning: "죄송합니다, 미안합니다" },
+      { id: 207, level: "4급", hanzi: "对话", pinyin: "duìhuà", meaning: "대화하다, 대화" },
+      { id: 208, level: "4급", hanzi: "对面", pinyin: "duìmiàn", meaning: "맞은편, 건너편, 반대편" },
+      { id: 209, level: "4급", hanzi: "对于", pinyin: "duìyú", meaning: "~에 대해서, ~에 대하여" },
+      { id: 210, level: "1급", hanzi: "多", pinyin: "duō", meaning: "많다, 많이 ~하다, ~여, ~남짓" },
+      { id: 211, level: "3급", hanzi: "多么", pinyin: "duōme", meaning: "얼마나 [감탄문에서 정도가 심함을 나타냄]" },
+      { id: 212, level: "1급", hanzi: "多少", pinyin: "duōshao", meaning: "얼마, 몇" },
+      { id: 213, level: "3급", hanzi: "饿", pinyin: "è", meaning: "배고프다" },
+      { id: 214, level: "4급", hanzi: "儿童", pinyin: "értóng", meaning: "아동, 어린이" },
+      { id: 215, level: "1급", hanzi: "儿子", pinyin: "érzi", meaning: "아들" },
+      { id: 216, level: "4급", hanzi: "而", pinyin: "ér", meaning: "~(하)고(도), 그리고 [목적 또는 원인 등을 나타내는 성분을 연결시킴]" },
+      { id: 217, level: "3급", hanzi: "耳朵", pinyin: "ěrduo", meaning: "귀" },
+      { id: 218, level: "1급", hanzi: "二", pinyin: "èr", meaning: "2, 둘" },
+      { id: 219, level: "3급", hanzi: "发", pinyin: "fā", meaning: "보내다, 건네주다, 부치다" },
+      { id: 220, level: "3급", hanzi: "发烧", pinyin: "fāshāo", meaning: "열이 나다" },
+      { id: 221, level: "4급", hanzi: "发生", pinyin: "fāshēng", meaning: "(원래 없던 현상이) 발생하다, 생기다" },
+      { id: 222, level: "3급", hanzi: "发现", pinyin: "fāxiàn", meaning: "발견하다, 알아차리다, 발견" },
+      { id: 223, level: "4급", hanzi: "发展", pinyin: "fāzhǎn", meaning: "발전, 발전하다" },
+      { id: 224, level: "4급", hanzi: "法律", pinyin: "fǎlǜ", meaning: "법률" },
+      { id: 225, level: "4급", hanzi: "翻译", pinyin: "fānyì", meaning: "번역, 통역, 번역하다, 통역하다" },
+      { id: 226, level: "4급", hanzi: "烦恼", pinyin: "fánnǎo", meaning: "걱정, 번뇌, 걱정스럽다, 걱정하다, 번뇌하다" },
+      { id: 227, level: "4급", hanzi: "反对", pinyin: "fǎnduì", meaning: "반대하다" },
+      { id: 228, level: "1급", hanzi: "饭店", pinyin: "fàndiàn", meaning: "호텔, 식당" },
+      { id: 229, level: "3급", hanzi: "方便", pinyin: "fāngbiàn", meaning: "편리하다" },
+      { id: 230, level: "4급", hanzi: "方法", pinyin: "fāngfǎ", meaning: "방법, 수단, 방식" },
+      { id: 231, level: "4급", hanzi: "方面", pinyin: "fāngmiàn", meaning: "분야, 방면, 부분" },
+      { id: 232, level: "4급", hanzi: "方向", pinyin: "fāngxiàng", meaning: "방향" },
+      { id: 233, level: "4급", hanzi: "房东", pinyin: "fángdōng", meaning: "집주인" },
+      { id: 234, level: "2급", hanzi: "房间", pinyin: "fángjiān", meaning: "방" },
+      { id: 235, level: "3급", hanzi: "放", pinyin: "fàng", meaning: "놓다, 두다" },
+      { id: 236, level: "4급", hanzi: "放弃", pinyin: "fàngqì", meaning: "포기하다, 버리다" },
+      { id: 237, level: "4급", hanzi: "放暑假", pinyin: "fàng shǔjià", meaning: "여름방학을 하다" },
+      { id: 238, level: "4급", hanzi: "放松", pinyin: "fàngsōng", meaning: "이완시키다, 느슨하게 하다, 늦추다" },
+      { id: 239, level: "3급", hanzi: "放心", pinyin: "fàngxīn", meaning: "안심하다, 마음을 놓다" },
+      { id: 240, level: "1급", hanzi: "飞机", pinyin: "fēijī", meaning: "비행기" },
+      { id: 241, level: "2급", hanzi: "非常", pinyin: "fēicháng", meaning: "매우, 대단히" },
+      { id: 242, level: "3급", hanzi: "分", pinyin: "fēn", meaning: "분 [시간 단위]" },
+      { id: 243, level: "1급", hanzi: "分钟", pinyin: "fēnzhōng", meaning: "분 [시간을 셀 때 쓰임]" },
+      { id: 244, level: "4급", hanzi: "份", pinyin: "fèn", meaning: "부, 권 [신문·잡지·문건 등을 세는 단위]" },
+      { id: 245, level: "4급", hanzi: "丰富", pinyin: "fēngfù", meaning: "풍부하다, 많다" },
+      { id: 246, level: "4급", hanzi: "否则", pinyin: "fǒuzé", meaning: "만약 그렇지 않으면" },
+      { id: 247, level: "2급", hanzi: "服务员", pinyin: "fúwùyuán", meaning: "종업원" },
+      { id: 248, level: "4급", hanzi: "符合", pinyin: "fúhé", meaning: "부합하다, 들어맞다" },
+      { id: 249, level: "4급", hanzi: "父亲", pinyin: "fùqīn", meaning: "아버지, 부친" },
+      { id: 250, level: "4급", hanzi: "付款", pinyin: "fùkuǎn", meaning: "돈을 지불하다" },
+      { id: 251, level: "4급", hanzi: "负责", pinyin: "fùzé", meaning: "일을 맡다, 책임지다" },
+      { id: 252, level: "3급", hanzi: "附近", pinyin: "fùjìn", meaning: "부근, 근처" },
+      { id: 253, level: "3급", hanzi: "复习", pinyin: "fùxí", meaning: "복습하다" },
+      { id: 254, level: "4급", hanzi: "复印", pinyin: "fùyìn", meaning: "복사하다" },
+      { id: 255, level: "4급", hanzi: "复杂", pinyin: "fùzá", meaning: "복잡하다" },
+      { id: 256, level: "4급", hanzi: "富", pinyin: "fù", meaning: "부유하다, 많다, 풍부하다, 넉넉하다" },
+      { id: 257, level: "4급", hanzi: "改变", pinyin: "gǎibiàn", meaning: "바꾸다, 변하다, 고치다" },
+      { id: 258, level: "4급", hanzi: "干杯", pinyin: "gānbēi", meaning: "건배하다, 잔을 비우다" },
+      { id: 259, level: "3급", hanzi: "干净", pinyin: "gānjìng", meaning: "깨끗하다, 청결하다" },
+      { id: 260, level: "4급", hanzi: "赶", pinyin: "gǎn", meaning: "(시간이 정해진 장소에) 가다, 따라가다" },
+      { id: 261, level: "4급", hanzi: "敢", pinyin: "gǎn", meaning: "감히 ~하다, 자신 있게 ~하다, 과감하게 ~하다" },
+      { id: 262, level: "4급", hanzi: "感动", pinyin: "gǎndòng", meaning: "감동하다, 감동되다, 감격하다" },
+      { id: 263, level: "4급", hanzi: "感觉", pinyin: "gǎnjué", meaning: "느낌, 감각, 느끼다, 생각하다" },
+      { id: 264, level: "3급", hanzi: "感冒", pinyin: "gǎnmào", meaning: "감기, 감기에 걸리다" },
+      { id: 265, level: "4급", hanzi: "感情", pinyin: "gǎnqíng", meaning: "감정, 애정, 친근감" },
+      { id: 266, level: "4급", hanzi: "感谢", pinyin: "gǎnxiè", meaning: "감사하다, 고맙다" },
+      { id: 267, level: "3급", hanzi: "感兴趣", pinyin: "gǎn xìngqù", meaning: "관심이 있다" },
+      { id: 268, level: "4급", hanzi: "干", pinyin: "gàn", meaning: "일을 하다, 담당하다, 종사하다" },
+      { id: 269, level: "4급", hanzi: "刚", pinyin: "gāng", meaning: "방금, 막" },
+      { id: 270, level: "3급", hanzi: "刚才", pinyin: "gāngcái", meaning: "방금, 막, 지금 막" },
+      { id: 271, level: "2급", hanzi: "高", pinyin: "gāo", meaning: "(키가) 크다, 높다" },
+      { id: 272, level: "4급", hanzi: "高速公路", pinyin: "gāosù gōnglù", meaning: "고속도로" },
+      { id: 273, level: "1급", hanzi: "高兴", pinyin: "gāoxìng", meaning: "기쁘다" },
+      { id: 274, level: "2급", hanzi: "告诉", pinyin: "gàosu", meaning: "알리다, 말하다" },
+      { id: 275, level: "2급", hanzi: "哥哥", pinyin: "gēge", meaning: "형, 오빠" },
+      { id: 276, level: "4급", hanzi: "胳膊", pinyin: "gēbo", meaning: "팔" },
+      { id: 277, level: "1급", hanzi: "个", pinyin: "gè", meaning: "개, 명 [사람·물건을 세는 단위]" },
+      { id: 278, level: "3급", hanzi: "个子", pinyin: "gèzi", meaning: "키" },
+      { id: 279, level: "4급", hanzi: "各", pinyin: "gè", meaning: "각, 여러" },
+      { id: 280, level: "2급", hanzi: "给", pinyin: "gěi", meaning: "주다, ~에게" },
+      { id: 281, level: "3급", hanzi: "根据", pinyin: "gēnjù", meaning: "~에 근거하여, 근거" },
+      { id: 282, level: "3급", hanzi: "跟", pinyin: "gēn", meaning: "~와, 따라가다" },
+      { id: 283, level: "3급", hanzi: "更", pinyin: "gèng", meaning: "더, 더욱, 훨씬" },
+      { id: 284, level: "4급", hanzi: "工资", pinyin: "gōngzī", meaning: "임금, 월급" },
+      { id: 285, level: "1급", hanzi: "工作", pinyin: "gōngzuò", meaning: "일하다, 일, 직업, 근무" },
+      { id: 286, level: "2급", hanzi: "公共汽车", pinyin: "gōnggòng qìchē", meaning: "버스" },
+      { id: 287, level: "3급", hanzi: "公斤", pinyin: "gōngjīn", meaning: "킬로그램(kg)" },
+      { id: 288, level: "4급", hanzi: "公里", pinyin: "gōnglǐ", meaning: "킬로미터(km)" },
+      { id: 289, level: "2급", hanzi: "公司", pinyin: "gōngsī", meaning: "회사, 직장" },
+      { id: 290, level: "3급", hanzi: "公园", pinyin: "gōngyuán", meaning: "공원" },
+      { id: 291, level: "4급", hanzi: "功夫", pinyin: "gōngfu", meaning: "시간, 무술" },
+      { id: 292, level: "4급", hanzi: "共同", pinyin: "gòngtóng", meaning: "공통의, 공동의" },
+      { id: 293, level: "1급", hanzi: "狗", pinyin: "gǒu", meaning: "개" },
+      { id: 294, level: "4급", hanzi: "购物", pinyin: "gòuwù", meaning: "물건을 구입하다, 물건을 사다" },
+      { id: 295, level: "4급", hanzi: "够", pinyin: "gòu", meaning: "충분하다, (필요한 수량·기준 등을) 만족시키다" },
+      { id: 296, level: "4급", hanzi: "估计", pinyin: "gūjì", meaning: "추측하다, 예측하다" },
+      { id: 297, level: "4급", hanzi: "鼓励", pinyin: "gǔlì", meaning: "격려하다, (용기를) 북돋우다" },
+      { id: 298, level: "3급", hanzi: "故事", pinyin: "gùshi", meaning: "이야기, 줄거리" },
+      { id: 299, level: "4급", hanzi: "故意", pinyin: "gùyì", meaning: "고의로, 일부러, 고의" },
+      { id: 300, level: "4급", hanzi: "顾客", pinyin: "gùkè", meaning: "고객, 손님" },
+      { id: 301, level: "3급", hanzi: "刮风", pinyin: "guā fēng", meaning: "바람이 불다" },
+      { id: 302, level: "4급", hanzi: "挂", pinyin: "guà", meaning: "(고리·못 따위에) 걸다, 걸리다" },
+      { id: 303, level: "3급", hanzi: "关", pinyin: "guān", meaning: "끄다, 닫다" },
+      { id: 304, level: "4급", hanzi: "关键", pinyin: "guānjiàn", meaning: "관건, 열쇠, 키포인트" },
+      { id: 305, level: "3급", hanzi: "关系", pinyin: "guānxi", meaning: "(사람과 사람 또는 사물 사이의) 관계" },
+      { id: 306, level: "3급", hanzi: "关心", pinyin: "guānxīn", meaning: "관심, 관심을 갖다, 관심을 기울이다" },
+      { id: 307, level: "3급", hanzi: "关于", pinyin: "guānyú", meaning: "~에 관해서" },
+      { id: 308, level: "4급", hanzi: "观众", pinyin: "guānzhòng", meaning: "관중, 구경꾼, 시청자" },
+      { id: 309, level: "4급", hanzi: "管理", pinyin: "guǎnlǐ", meaning: "관리, 보관하고 처리하다, 관리하다" },
+      { id: 310, level: "4급", hanzi: "光", pinyin: "guāng", meaning: "빛, 광선, 아무것도 없이 텅 비다 [보어로 쓰임]" },
+      { id: 311, level: "4급", hanzi: "广播", pinyin: "guǎngbō", meaning: "방송하다, 방송" },
+      { id: 312, level: "4급", hanzi: "广告", pinyin: "guǎnggào", meaning: "광고, 선전" },
+      { id: 313, level: "4급", hanzi: "逛", pinyin: "guàng", meaning: "거닐다, 구경하다" },
+      { id: 314, level: "4급", hanzi: "规定", pinyin: "guīdìng", meaning: "규정, 규칙, 정하다, 규정하다" },
+      { id: 315, level: "2급", hanzi: "贵", pinyin: "guì", meaning: "비싸다, 귀하다" },
+      { id: 316, level: "4급", hanzi: "国籍", pinyin: "guójí", meaning: "국적" },
+      { id: 317, level: "4급", hanzi: "国际", pinyin: "guójì", meaning: "국제" },
+      { id: 318, level: "3급", hanzi: "国家", pinyin: "guójiā", meaning: "국가, 나라" },
+      { id: 319, level: "4급", hanzi: "果汁", pinyin: "guǒzhī", meaning: "과일 주스" },
+      { id: 320, level: "3급", hanzi: "过", pinyin: "guò", meaning: "건너다, 가다, (지점이나 시점을) 지나다" },
+      { id: 321, level: "4급", hanzi: "过程", pinyin: "guòchéng", meaning: "과정" },
+      { id: 322, level: "3급", hanzi: "过去", pinyin: "guòqù", meaning: "지나가다, 지나다, 과거, 예전" },
+      { id: 323, level: "2급", hanzi: "过", pinyin: "guo", meaning: "~한 적이 있다" },
+      { id: 324, level: "2급", hanzi: "还", pinyin: "hái", meaning: "여전히, 아직도, 또, 더, 그런대로, 그럭저럭" },
+      { id: 325, level: "3급", hanzi: "还是", pinyin: "háishi", meaning: "아직도, 여전히" },
+      { id: 326, level: "2급", hanzi: "孩子", pinyin: "háizi", meaning: "아이" },
+      { id: 327, level: "4급", hanzi: "海洋", pinyin: "hǎiyáng", meaning: "해양, 바다" },
+      { id: 328, level: "3급", hanzi: "害怕", pinyin: "hàipà", meaning: "무서워하다, 겁내다, 두려워하다" },
+      { id: 329, level: "4급", hanzi: "害羞", pinyin: "hàixiū", meaning: "수줍어하다, 부끄러워하다" },
+      { id: 330, level: "4급", hanzi: "寒假", pinyin: "hánjià", meaning: "겨울방학" },
+      { id: 331, level: "1급", hanzi: "汉语", pinyin: "Hànyǔ", meaning: "고유 중국어, 한어" },
+      { id: 332, level: "4급", hanzi: "汗", pinyin: "hàn", meaning: "땀" },
+      { id: 333, level: "4급", hanzi: "航班", pinyin: "hángbān", meaning: "(배나 비행기의) 항공편, 운항편" },
+      { id: 334, level: "1급", hanzi: "好", pinyin: "hǎo", meaning: "좋다, 안녕하다" },
+      { id: 335, level: "2급", hanzi: "好吃", pinyin: "hǎochī", meaning: "(음식이) 맛있다" },
+      { id: 336, level: "4급", hanzi: "好处", pinyin: "hǎochù", meaning: "이로운 점, 장점" },
+      { id: 337, level: "4급", hanzi: "好像", pinyin: "hǎoxiàng", meaning: "마치 ~인 것 같다, 마치 ~과 같다(비슷하다)" },
+      { id: 338, level: "1급", hanzi: "号", pinyin: "hào", meaning: "일 [날짜를 가리킴]" },
+      { id: 339, level: "4급", hanzi: "号码", pinyin: "hàomǎ", meaning: "번호, 숫자" },
+      { id: 340, level: "1급", hanzi: "喝", pinyin: "hē", meaning: "마시다" },
+      { id: 341, level: "4급", hanzi: "合格", pinyin: "hégé", meaning: "합격하다" },
+      { id: 342, level: "4급", hanzi: "合适", pinyin: "héshì", meaning: "어울리다, 적합하다, 알맞다" },
+      { id: 343, level: "1급", hanzi: "和", pinyin: "hé", meaning: "~와, ~에게, ~과" },
+      { id: 344, level: "4급", hanzi: "盒子", pinyin: "hézi", meaning: "작은 상자, 합, 곽" },
+      { id: 345, level: "2급", hanzi: "黑", pinyin: "hēi", meaning: "검다, 캄캄하다, 어둡다" },
+      { id: 346, level: "3급", hanzi: "黑板", pinyin: "hēibǎn", meaning: "칠판" },
+      { id: 347, level: "1급", hanzi: "很", pinyin: "hěn", meaning: "매우, 아주" },
+      { id: 348, level: "2급", hanzi: "红", pinyin: "hóng", meaning: "붉다, 빨갛다" },
+      { id: 349, level: "4급", hanzi: "后悔", pinyin: "hòuhuǐ", meaning: "후회하다, 뉘우치다" },
+      { id: 350, level: "3급", hanzi: "后来", pinyin: "hòulái", meaning: "그 뒤, 그 후, 그 다음" },
+      { id: 351, level: "1급", hanzi: "后面", pinyin: "hòumiàn", meaning: "뒤쪽, 뒤, 뒷면" },
+      { id: 352, level: "4급", hanzi: "厚", pinyin: "hòu", meaning: "두껍다, 두텁다" },
+      { id: 353, level: "4급", hanzi: "互联网", pinyin: "hùliánwǎng", meaning: "인터넷" },
+      { id: 354, level: "4급", hanzi: "互相", pinyin: "hùxiāng", meaning: "서로, 상호" },
+      { id: 355, level: "4급", hanzi: "护士", pinyin: "hùshi", meaning: "간호사" },
+      { id: 356, level: "3급", hanzi: "护照", pinyin: "hùzhào", meaning: "여권" },
+      { id: 357, level: "3급", hanzi: "花", pinyin: "huā", meaning: "꽃" },
+      { id: 358, level: "3급", hanzi: "花", pinyin: "huā", meaning: "쓰다, 소비하다" },
+      { id: 359, level: "3급", hanzi: "画", pinyin: "huà", meaning: "(그림을) 그리다, 그림" },
+      { id: 360, level: "4급", hanzi: "怀疑", pinyin: "huáiyí", meaning: "의심하다, 의심을 품다" },
+      { id: 361, level: "3급", hanzi: "坏", pinyin: "huài", meaning: "고장 나다" },
+      { id: 362, level: "3급", hanzi: "欢迎", pinyin: "huānyíng", meaning: "환영하다, 기쁘게 맞이하다" },
+      { id: 363, level: "3급", hanzi: "还", pinyin: "huán", meaning: "반납하다, 갚다" },
+      { id: 364, level: "3급", hanzi: "环境", pinyin: "huánjìng", meaning: "환경, 주위 상황" },
+      { id: 365, level: "3급", hanzi: "换", pinyin: "huàn", meaning: "바꾸다, 교환하다" },
+      { id: 366, level: "3급", hanzi: "黄河", pinyin: "Huánghé", meaning: "고유 황허" },
+      { id: 367, level: "1급", hanzi: "回", pinyin: "huí", meaning: "돌아가다, 돌아오다" },
+      { id: 368, level: "3급", hanzi: "回答", pinyin: "huídá", meaning: "대답하다, 응답하다, 대답, 응답" },
+      { id: 369, level: "4급", hanzi: "回忆", pinyin: "huíyì", meaning: "추억, 회상, 회상하다, 추억하다" },
+      { id: 370, level: "1급", hanzi: "会", pinyin: "huì", meaning: "~할 수 있다, ~할 것이다" },
+      { id: 371, level: "3급", hanzi: "会议", pinyin: "huìyì", meaning: "회의" },
+      { id: 372, level: "4급", hanzi: "活动", pinyin: "huódòng", meaning: "행사, 활동, (몸을) 움직이다, 운동하다" },
+      { id: 373, level: "4급", hanzi: "活泼", pinyin: "huópo", meaning: "활발하다, 활기차다" },
+      { id: 374, level: "4급", hanzi: "火", pinyin: "huǒ", meaning: "인기 있다, 핫하다, 불, 화염" },
+      { id: 375, level: "2급", hanzi: "火车站", pinyin: "huǒchēzhàn", meaning: "기차역" },
+      { id: 376, level: "3급", hanzi: "或者", pinyin: "huòzhě", meaning: "~이든가 아니면 ~이다 [선택 관계]" },
+      { id: 377, level: "4급", hanzi: "获得", pinyin: "huòdé", meaning: "얻다, 획득하다" },
+      { id: 378, level: "3급", hanzi: "几乎", pinyin: "jīhū", meaning: "거의, 거의 모두" },
+      { id: 379, level: "2급", hanzi: "机场", pinyin: "jīchǎng", meaning: "공항, 비행장" },
+      { id: 380, level: "3급", hanzi: "机会", pinyin: "jīhuì", meaning: "기회" },
+      { id: 381, level: "2급", hanzi: "鸡蛋", pinyin: "jīdàn", meaning: "계란, 달걀" },
+      { id: 382, level: "4급", hanzi: "积极", pinyin: "jījí", meaning: "적극적이다, 열성적이다" },
+      { id: 383, level: "4급", hanzi: "积累", pinyin: "jīlěi", meaning: "(조금씩) 쌓이다, 누적되다" },
+      { id: 384, level: "4급", hanzi: "基础", pinyin: "jīchǔ", meaning: "기초, 토대, 밑바탕" },
+      { id: 385, level: "4급", hanzi: "激动", pinyin: "jīdòng", meaning: "흥분하다, 감격하다, 감동하다" },
+      { id: 386, level: "4급", hanzi: "及时", pinyin: "jíshí", meaning: "곧바로, 즉시, 때가 맞다, 시기적절하다" },
+      { id: 387, level: "3급", hanzi: "极", pinyin: "jí", meaning: "매우, 아주, 극히" },
+      { id: 388, level: "4급", hanzi: "即使", pinyin: "jíshǐ", meaning: "설령 ~하더라도" },
+      { id: 389, level: "1급", hanzi: "几", pinyin: "jǐ", meaning: "몇 [10 이하의 수를 물을 때 씀]" },
+      { id: 390, level: "4급", hanzi: "计划", pinyin: "jìhuà", meaning: "계획, 기획하다, 계획하다" },
+      { id: 391, level: "3급", hanzi: "记得", pinyin: "jìde", meaning: "기억하고 있다, 잊지 않고 있다" },
+      { id: 392, level: "4급", hanzi: "记者", pinyin: "jìzhě", meaning: "기자" },
+      { id: 393, level: "4급", hanzi: "技术", pinyin: "jìshù", meaning: "기술" },
+      { id: 394, level: "3급", hanzi: "季节", pinyin: "jìjié", meaning: "계절, 철" },
+      { id: 395, level: "4급", hanzi: "既然", pinyin: "jìrán", meaning: "~인 이상, ~된 바에야" },
+      { id: 396, level: "4급", hanzi: "继续", pinyin: "jìxù", meaning: "계속하다, 끊임없이 하다" },
+      { id: 397, level: "4급", hanzi: "寄", pinyin: "jì", meaning: "(우편으로) 보내다, 부치다" },
+      { id: 398, level: "4급", hanzi: "加班", pinyin: "jiābān", meaning: "초과 근무를 하다, 특근하다" },
+      { id: 399, level: "4급", hanzi: "加油站", pinyin: "jiāyóuzhàn", meaning: "주유소" },
+      { id: 400, level: "1급", hanzi: "家", pinyin: "jiā", meaning: "집, 가정, 집·상점·회사 등을 세는 단위" },
+      { id: 401, level: "4급", hanzi: "家具", pinyin: "jiājù", meaning: "가구" },
+      { id: 402, level: "4급", hanzi: "假", pinyin: "jiǎ", meaning: "가짜의, 거짓의, 위조의" },
+      { id: 403, level: "4급", hanzi: "价格", pinyin: "jiàgé", meaning: "가격, 값" },
+      { id: 404, level: "4급", hanzi: "坚持", pinyin: "jiānchí", meaning: "견지하다, 단호히 지키다" },
+      { id: 405, level: "3급", hanzi: "检查", pinyin: "jiǎnchá", meaning: "검사하다, 점검하다" },
+      { id: 406, level: "4급", hanzi: "减肥", pinyin: "jiǎnféi", meaning: "다이어트하다, 살을 빼다, 체중을 줄이다" },
+      { id: 407, level: "4급", hanzi: "减少", pinyin: "jiǎnshǎo", meaning: "줄이다, 감소하다, 줄다" },
+      { id: 408, level: "3급", hanzi: "简单", pinyin: "jiǎndān", meaning: "간단하다, 단순하다" },
+      { id: 409, level: "3급", hanzi: "见面", pinyin: "jiànmiàn", meaning: "만나다, 대면하다" },
+      { id: 410, level: "2급", hanzi: "件", pinyin: "jiàn", meaning: "벌, 건 [옷·일을 세는 양사]" },
+      { id: 411, level: "4급", hanzi: "建议", pinyin: "jiànyì", meaning: "(자기 의견을) 제안하다, 제기하다, 건의하다" },
+      { id: 412, level: "3급", hanzi: "健康", pinyin: "jiànkāng", meaning: "건강하다, 건강" },
+      { id: 413, level: "4급", hanzi: "将来", pinyin: "jiānglái", meaning: "미래, 장래" },
+      { id: 414, level: "3급", hanzi: "讲", pinyin: "jiǎng", meaning: "말하다, 이야기하다" },
+      { id: 415, level: "4급", hanzi: "奖金", pinyin: "jiǎngjīn", meaning: "상금, 상여금, 포상금" },
+      { id: 416, level: "4급", hanzi: "降低", pinyin: "jiàngdī", meaning: "내리다, 낮추다, 인하하다" },
+      { id: 417, level: "4급", hanzi: "降落", pinyin: "jiàngluò", meaning: "착륙하다, 내려오다" },
+      { id: 418, level: "4급", hanzi: "交", pinyin: "jiāo", meaning: "사귀다, 왕래하다" },
+      { id: 419, level: "4급", hanzi: "交流", pinyin: "jiāoliú", meaning: "교류하다, 서로 소통하다" },
+      { id: 420, level: "4급", hanzi: "交通", pinyin: "jiāotōng", meaning: "교통" },
+      { id: 421, level: "4급", hanzi: "郊区", pinyin: "jiāoqū", meaning: "교외, (도시의) 변두리, 외곽" },
+      { id: 422, level: "4급", hanzi: "骄傲", pinyin: "jiāo'ào", meaning: "거만하다, 오만하다, 자랑스럽다" },
+      { id: 423, level: "3급", hanzi: "教", pinyin: "jiāo", meaning: "(지식 또는 기술을) 전수하다, 가르치다" },
+      { id: 424, level: "3급", hanzi: "角", pinyin: "jiǎo", meaning: "쟈오 [중국의 화폐 단위], 0.1위안" },
+      { id: 425, level: "4급", hanzi: "饺子", pinyin: "jiǎozi", meaning: "만두, 교자" },
+      { id: 426, level: "3급", hanzi: "脚", pinyin: "jiǎo", meaning: "발" },
+      { id: 427, level: "1급", hanzi: "叫", pinyin: "jiào", meaning: "(~라고) 부르다" },
+      { id: 428, level: "2급", hanzi: "教室", pinyin: "jiàoshì", meaning: "교실" },
+      { id: 429, level: "4급", hanzi: "教授", pinyin: "jiàoshòu", meaning: "교수" },
+      { id: 430, level: "4급", hanzi: "教育", pinyin: "jiàoyù", meaning: "교육하다, 교육" },
+      { id: 431, level: "3급", hanzi: "接", pinyin: "jiē", meaning: "받다" },
+      { id: 432, level: "4급", hanzi: "接受", pinyin: "jiēshòu", meaning: "받아들이다, 받다, 수락하다" },
+      { id: 433, level: "4급", hanzi: "接着", pinyin: "jiēzhe", meaning: "이어서, 연이어, 잇따라" },
+      { id: 434, level: "3급", hanzi: "街道", pinyin: "jiēdào", meaning: "거리, 대로" },
+      { id: 435, level: "4급", hanzi: "节", pinyin: "jié", meaning: "절약하다, 아껴 쓰다, 기념일, 축제" },
+      { id: 436, level: "3급", hanzi: "节目", pinyin: "jiémù", meaning: "프로그램" },
+      { id: 437, level: "3급", hanzi: "节日", pinyin: "jiérì", meaning: "(국경일 따위의 법정) 명절, 기념일" },
+      { id: 438, level: "4급", hanzi: "节约", pinyin: "jiéyuē", meaning: "절약하다, 아끼다" },
+      { id: 439, level: "4급", hanzi: "结果", pinyin: "jiéguǒ", meaning: "결과, 결실, 성과" },
+      { id: 440, level: "3급", hanzi: "结婚", pinyin: "jiéhūn", meaning: "결혼하다" },
+      { id: 441, level: "3급", hanzi: "结束", pinyin: "jiéshù", meaning: "끝나다, 마치다" },
+      { id: 442, level: "2급", hanzi: "姐姐", pinyin: "jiějie", meaning: "누나, 언니" },
+      { id: 443, level: "3급", hanzi: "解决", pinyin: "jiějué", meaning: "해결하다, 풀다" },
+      { id: 444, level: "4급", hanzi: "解释", pinyin: "jiěshì", meaning: "(원인, 이유 등을) 설명하다, 해석하다, 분석하다" },
+      { id: 445, level: "2급", hanzi: "介绍", pinyin: "jièshào", meaning: "소개하다" },
+      { id: 446, level: "3급", hanzi: "借", pinyin: "jiè", meaning: "빌리다, 빌려 주다" },
+      { id: 447, level: "1급", hanzi: "今天", pinyin: "jīntiān", meaning: "오늘" },
+      { id: 448, level: "4급", hanzi: "尽管", pinyin: "jǐnguǎn", meaning: "비록(설령) ~라 하더라도" },
+      { id: 449, level: "4급", hanzi: "紧张", pinyin: "jǐnzhāng", meaning: "(정신적으로) 긴장해 있다, 불안하다" },
+      { id: 450, level: "2급", hanzi: "进", pinyin: "jìn", meaning: "(밖에서 안으로) 들다, 나아가다, 전진하다" },
+      { id: 451, level: "4급", hanzi: "进行", pinyin: "jìnxíng", meaning: "진행하다, 앞으로 나아가다" },
+      { id: 452, level: "2급", hanzi: "近", pinyin: "jìn", meaning: "가깝다" },
+      { id: 453, level: "4급", hanzi: "禁止", pinyin: "jìnzhǐ", meaning: "금지하다, 불허하다" },
+      { id: 454, level: "4급", hanzi: "京剧", pinyin: "jīngjù", meaning: "경극" },
+      { id: 455, level: "3급", hanzi: "经常", pinyin: "jīngcháng", meaning: "자주, 언제나, 늘" },
+      { id: 456, level: "3급", hanzi: "经过", pinyin: "jīngguò", meaning: "지나다, 경유하다, 통과하다, (일의) 과정, 경위" },
+      { id: 457, level: "4급", hanzi: "经济", pinyin: "jīngjì", meaning: "경제" },
+      { id: 458, level: "3급", hanzi: "经理", pinyin: "jīnglǐ", meaning: "사장, (기업의) 경영 관리 책임자, 지배인" },
+      { id: 459, level: "4급", hanzi: "经历", pinyin: "jīnglì", meaning: "경험하다, 체험하다, 경험, 경력" },
+      { id: 460, level: "4급", hanzi: "经验", pinyin: "jīngyàn", meaning: "경험, 체험" },
+      { id: 461, level: "4급", hanzi: "精彩", pinyin: "jīngcǎi", meaning: "훌륭하다, 뛰어나다, 근사하다" },
+      { id: 462, level: "4급", hanzi: "景色", pinyin: "jǐngsè", meaning: "경치, 풍경" },
+      { id: 463, level: "4급", hanzi: "警察", pinyin: "jǐngchá", meaning: "경찰" },
+      { id: 464, level: "4급", hanzi: "竞争", pinyin: "jìngzhēng", meaning: "경쟁하다" },
+      { id: 465, level: "4급", hanzi: "竟然", pinyin: "jìngrán", meaning: "뜻밖에도, 의외로, 상상 외로, 놀랍게도" },
+      { id: 466, level: "4급", hanzi: "镜子", pinyin: "jìngzi", meaning: "거울" },
+      { id: 467, level: "4급", hanzi: "究竟", pinyin: "jiūjìng", meaning: "도대체, 대관절" },
+      { id: 468, level: "1급", hanzi: "九", pinyin: "jiǔ", meaning: "9, 아홉" },
+      { id: 469, level: "3급", hanzi: "久", pinyin: "jiǔ", meaning: "오래다, 시간이 길다" },
+      { id: 470, level: "3급", hanzi: "旧", pinyin: "jiù", meaning: "낡다, 오래되다" },
+      { id: 471, level: "2급", hanzi: "就", pinyin: "jiù", meaning: "바로(사실을 강조함을 나타냄) / 바로, 곧" },
+      { id: 472, level: "4급", hanzi: "举", pinyin: "jǔ", meaning: "들다, 들어올리다" },
+      { id: 473, level: "4급", hanzi: "举办", pinyin: "jǔbàn", meaning: "개최하다, 거행하다, 열다" },
+      { id: 474, level: "4급", hanzi: "举行", pinyin: "jǔxíng", meaning: "개최하다, 거행하다" },
+      { id: 475, level: "3급", hanzi: "句子", pinyin: "jùzi", meaning: "문장" },
+      { id: 476, level: "4급", hanzi: "拒绝", pinyin: "jùjué", meaning: "거절하다, 거부하다" },
+      { id: 477, level: "4급", hanzi: "距离", pinyin: "jùlí", meaning: "(~로부터) 떨어지다 [거리], 거리, 간격" },
+      { id: 478, level: "4급", hanzi: "聚会", pinyin: "jùhuì", meaning: "모임, 회합, 집회, 모이다, 집합하다" },
+      { id: 479, level: "3급", hanzi: "决定", pinyin: "juédìng", meaning: "결정하다" },
+      { id: 480, level: "2급", hanzi: "觉得", pinyin: "juéde", meaning: "~라고 여기다(생각하다)" },
+      { id: 481, level: "2급", hanzi: "咖啡", pinyin: "kāfēi", meaning: "커피" },
+      { id: 482, level: "1급", hanzi: "开", pinyin: "kāi", meaning: "운전하다, 열다" },
+      { id: 483, level: "2급", hanzi: "开始", pinyin: "kāishǐ", meaning: "시작하다, 개시하다" },
+      { id: 484, level: "4급", hanzi: "开玩笑", pinyin: "kāi wánxiào", meaning: "농담하다, 웃기다, 놀리다" },
+      { id: 485, level: "4급", hanzi: "开心", pinyin: "kāixīn", meaning: "즐겁다, 기쁘다, 유쾌하다" },
+      { id: 486, level: "1급", hanzi: "看", pinyin: "kàn", meaning: "보다" },
+      { id: 487, level: "4급", hanzi: "看法", pinyin: "kànfǎ", meaning: "견해" },
+      { id: 488, level: "1급", hanzi: "看见", pinyin: "kànjiàn", meaning: "보다, 보이다, 눈에 띄다" },
+      { id: 489, level: "4급", hanzi: "考虑", pinyin: "kǎolǜ", meaning: "생각하다, 고려하다" },
+      { id: 490, level: "2급", hanzi: "考试", pinyin: "kǎoshì", meaning: "시험을 보다, 시험" },
+      { id: 491, level: "4급", hanzi: "烤鸭", pinyin: "kǎoyā", meaning: "오리구이" },
+      { id: 492, level: "4급", hanzi: "科学", pinyin: "kēxué", meaning: "과학" },
+      { id: 493, level: "4급", hanzi: "棵", pinyin: "kē", meaning: "그루, 포기" },
+      { id: 494, level: "4급", hanzi: "咳嗽", pinyin: "késou", meaning: "기침하다" },
+      { id: 495, level: "3급", hanzi: "可爱", pinyin: "kě'ài", meaning: "귀엽다, 사랑스럽다" },
+      { id: 496, level: "4급", hanzi: "可怜", pinyin: "kělián", meaning: "불쌍하다, 가련하다" },
+      { id: 497, level: "2급", hanzi: "可能", pinyin: "kěnéng", meaning: "아마, 가능하다" },
+      { id: 498, level: "4급", hanzi: "可是", pinyin: "kěshì", meaning: "하지만, 그러나, 그렇지만" },
+      { id: 499, level: "4급", hanzi: "可惜", pinyin: "kěxī", meaning: "아깝다, 섭섭하다, 아쉽다" },
+      { id: 500, level: "2급", hanzi: "可以", pinyin: "kěyǐ", meaning: "조동사 ~할 수 있다, ~해도 된다, 좋다, 괜찮다" },
+      { id: 501, level: "3급", hanzi: "渴", pinyin: "kě", meaning: "목마르다, 갈증 나다" },
+      { id: 502, level: "3급", hanzi: "刻", pinyin: "kè", meaning: "15분" },
+      { id: 503, level: "3급", hanzi: "客人", pinyin: "kèrén", meaning: "손님, 방문객" },
+      { id: 504, level: "4급", hanzi: "客厅", pinyin: "kètīng", meaning: "거실, 응접실" },
+      { id: 505, level: "2급", hanzi: "课", pinyin: "kè", meaning: "수업, 강의" },
+      { id: 506, level: "4급", hanzi: "肯定", pinyin: "kěndìng", meaning: "틀림없이, 확실히" },
+      { id: 507, level: "4급", hanzi: "空", pinyin: "kōng / kòng", meaning: "(속이) 비다 / 틈, 짬, 겨를" },
+      { id: 508, level: "4급", hanzi: "空气", pinyin: "kōngqì", meaning: "공기, 분위기" },
+      { id: 509, level: "3급", hanzi: "空调", pinyin: "kōngtiáo", meaning: "에어컨" },
+      { id: 510, level: "4급", hanzi: "恐怕", pinyin: "kǒngpà", meaning: "아마 ~일 것이다(추측, 짐작)" },
+      { id: 511, level: "3급", hanzi: "口", pinyin: "kǒu", meaning: "입, 명 [식구를 세는 단위]" },
+      { id: 512, level: "3급", hanzi: "哭", pinyin: "kū", meaning: "(소리 내어) 울다" },
+      { id: 513, level: "4급", hanzi: "苦", pinyin: "kǔ", meaning: "(맛이) 쓰다" },
+      { id: 514, level: "3급", hanzi: "裤子", pinyin: "kùzi", meaning: "바지" },
+      { id: 515, level: "1급", hanzi: "块", pinyin: "kuài", meaning: "위안 [중국의 화폐 단위]" },
+      { id: 516, level: "2급", hanzi: "快", pinyin: "kuài", meaning: "빠르다, 곧, 머지않아" },
+      { id: 517, level: "2급", hanzi: "快乐", pinyin: "kuàilè", meaning: "즐겁다, 기쁘다" },
+      { id: 518, level: "3급", hanzi: "筷子", pinyin: "kuàizi", meaning: "젓가락" },
+      { id: 519, level: "4급", hanzi: "矿泉水", pinyin: "kuàngquánshuǐ", meaning: "생수, 광천수" },
+      { id: 520, level: "4급", hanzi: "困", pinyin: "kùn", meaning: "졸리다" },
+      { id: 521, level: "4급", hanzi: "困难", pinyin: "kùnnan", meaning: "어려움, 빈곤, 곤란, 어렵다, 곤란하다, 빈곤하다" }
+      { id: 522, level: "4급", hanzi: "垃圾桶", pinyin: "lājītǒng", meaning: "쓰레기통" },
+      { id: 523, level: "4급", hanzi: "拉", pinyin: "lā", meaning: "끌다, 당기다" },
+      { id: 524, level: "4급", hanzi: "辣", pinyin: "là", meaning: "맵다, 아리다, 얼얼하다" },
+      { id: 525, level: "1급", hanzi: "来", pinyin: "lái", meaning: "오다" },
+      { id: 526, level: "4급", hanzi: "来不及", pinyin: "láibují", meaning: "제시간에 댈 수 없다, (시간이 부족하여) 따라가지 못하다" },
+      { id: 527, level: "4급", hanzi: "来得及", pinyin: "láidejí", meaning: "늦지 않다, (시간이 있어서) 손쓸 수가 있다" },
+      { id: 528, level: "4급", hanzi: "来自", pinyin: "láizì", meaning: "~로부터 오다, ~에서 나오다" },
+      { id: 529, level: "3급", hanzi: "蓝", pinyin: "lán", meaning: "남색의, 남빛의" },
+      { id: 530, level: "4급", hanzi: "懒", pinyin: "lǎn", meaning: "게으르다, 나태하다" },
+      { id: 531, level: "4급", hanzi: "浪费", pinyin: "làngfèi", meaning: "낭비하다, 허비하다" },
+      { id: 532, level: "4급", hanzi: "浪漫", pinyin: "làngmàn", meaning: "낭만적이다, 로맨틱하다" },
+      { id: 533, level: "3급", hanzi: "老", pinyin: "lǎo", meaning: "늙다, 오래되다" },
+      { id: 534, level: "4급", hanzi: "老虎", pinyin: "lǎohǔ", meaning: "호랑이" },
+      { id: 535, level: "1급", hanzi: "老师", pinyin: "lǎoshī", meaning: "선생님" },
+      { id: 536, level: "1급", hanzi: "了", pinyin: "le", meaning: "~했다 [술어 뒤에 쓰여 동작 또는 변화가 이미 완료되었음을 나타냄]" },
+      { id: 537, level: "2급", hanzi: "累", pinyin: "lèi", meaning: "피곤하다, 지치다" },
+      { id: 538, level: "1급", hanzi: "冷", pinyin: "lěng", meaning: "춥다, 차다" },
+      { id: 539, level: "4급", hanzi: "冷静", pinyin: "lěngjìng", meaning: "냉정하다, 침착하다" },
+      { id: 540, level: "2급", hanzi: "离", pinyin: "lí", meaning: "~에서, ~로부터, ~까지" },
+      { id: 541, level: "3급", hanzi: "离开", pinyin: "líkāi", meaning: "떠나다, 헤어지다, 벗어나다" },
+      { id: 542, level: "4급", hanzi: "礼拜天", pinyin: "lǐbàitiān", meaning: "일요일" },
+      { id: 543, level: "4급", hanzi: "礼貌", pinyin: "lǐmào", meaning: "예의, 예의범절, 예의 바르다" },
+      { id: 544, level: "3급", hanzi: "礼物", pinyin: "lǐwù", meaning: "선물" },
+      { id: 545, level: "1급", hanzi: "里", pinyin: "lǐ", meaning: "속, 안" },
+      { id: 546, level: "4급", hanzi: "理发", pinyin: "lǐfà", meaning: "이발하다, 머리를 깎다" },
+      { id: 547, level: "4급", hanzi: "理解", pinyin: "lǐjiě", meaning: "이해하다, 알다" },
+      { id: 548, level: "4급", hanzi: "理想", pinyin: "lǐxiǎng", meaning: "꿈, 이상, 만족스럽다, 이상적이다" },
+      { id: 549, level: "4급", hanzi: "力气", pinyin: "lìqi", meaning: "힘, 역량" },
+      { id: 550, level: "3급", hanzi: "历史", pinyin: "lìshǐ", meaning: "역사" },
+      { id: 551, level: "4급", hanzi: "厉害", pinyin: "lìhai", meaning: "대단하다, 굉장하다" },
+      { id: 552, level: "4급", hanzi: "例如", pinyin: "lìrú", meaning: "예를 들면, 예를 들어" },
+      { id: 553, level: "4급", hanzi: "俩", pinyin: "liǎ", meaning: "두 사람" },
+      { id: 554, level: "4급", hanzi: "连", pinyin: "lián", meaning: "계속해서, ~조차도" },
+      { id: 555, level: "4급", hanzi: "联系", pinyin: "liánxì", meaning: "연락하다, 연결하다" },
+      { id: 556, level: "3급", hanzi: "脸", pinyin: "liǎn", meaning: "얼굴" },
+      { id: 557, level: "3급", hanzi: "练习", pinyin: "liànxí", meaning: "연습, 연습하다, 익히다" },
+      { id: 558, level: "4급", hanzi: "凉快", pinyin: "liángkuai", meaning: "시원하다, 서늘하다" },
+      { id: 559, level: "2급", hanzi: "两", pinyin: "liǎng", meaning: "2, 둘, 두어 [불확실한 대략적인 수를 나타냄]" },
+      { id: 560, level: "3급", hanzi: "辆", pinyin: "liàng", meaning: "대, 량 [차량을 세는 단위]" },
+      { id: 561, level: "3급", hanzi: "聊天", pinyin: "liáotiān", meaning: "이야기하다, 잡담을 하다, 채팅하다" },
+      { id: 562, level: "3급", hanzi: "了解", pinyin: "liǎojiě", meaning: "자세하게 알다, 이해하다" },
+      { id: 563, level: "3급", hanzi: "邻居", pinyin: "línjū", meaning: "이웃 사람, 이웃집" },
+      { id: 564, level: "2급", hanzi: "零", pinyin: "líng", meaning: "0, 영" },
+      { id: 565, level: "4급", hanzi: "零钱", pinyin: "língqián", meaning: "잔돈" },
+      { id: 566, level: "4급", hanzi: "另外", pinyin: "lìngwài", meaning: "다른 사람이나 사물" },
+      { id: 567, level: "4급", hanzi: "留", pinyin: "liú", meaning: "남기다" },
+      { id: 568, level: "3급", hanzi: "留学", pinyin: "liúxué", meaning: "유학, 유학하다" },
+      { id: 569, level: "4급", hanzi: "流利", pinyin: "liúlì", meaning: "유창하다, 막힘이 없다" },
+      { id: 570, level: "4급", hanzi: "流行", pinyin: "liúxíng", meaning: "유행하다, 성행하다, 널리 퍼지다" },
+      { id: 571, level: "1급", hanzi: "六", pinyin: "liù", meaning: "6, 여섯" },
+      { id: 572, level: "3급", hanzi: "楼", pinyin: "lóu", meaning: "층, (2층 이상의) 다층 건물" },
+      { id: 573, level: "2급", hanzi: "路", pinyin: "lù", meaning: "길, 도로" },
+      { id: 574, level: "4급", hanzi: "旅行", pinyin: "lǚxíng", meaning: "여행, 여행하다" },
+      { id: 575, level: "2급", hanzi: "旅游", pinyin: "lǚyóu", meaning: "여행하다, 관광하다" },
+      { id: 576, level: "4급", hanzi: "律师", pinyin: "lǜshī", meaning: "변호사" },
+      { id: 577, level: "3급", hanzi: "绿", pinyin: "lǜ", meaning: "푸르다" },
+      { id: 578, level: "4급", hanzi: "乱", pinyin: "luàn", meaning: "너저분하다, 무질서하다, 혼란하다, 함부로" }
+      { id: 579, level: "1급", hanzi: "妈妈", pinyin: "māma", meaning: "엄마, 어머니" },
+      { id: 580, level: "4급", hanzi: "麻烦", pinyin: "máfan", meaning: "귀찮다, 성가시다, 번거롭게 하다, 말썽, 골칫거리" },
+      { id: 581, level: "3급", hanzi: "马", pinyin: "mǎ", meaning: "말" },
+      { id: 582, level: "4급", hanzi: "马虎", pinyin: "mǎhu", meaning: "건성으로 하다, 세심하지 못하다, 대강 하다" },
+      { id: 583, level: "3급", hanzi: "马上", pinyin: "mǎshàng", meaning: "곧, 즉시, 바로" },
+      { id: 584, level: "1급", hanzi: "吗", pinyin: "ma", meaning: "~니?, ~입니까? [문장 끝에 쓰여 의문의 어기를 나타냄]" },
+      { id: 585, level: "1급", hanzi: "买", pinyin: "mǎi", meaning: "사다, 구입하다" },
+      { id: 586, level: "2급", hanzi: "卖", pinyin: "mài", meaning: "팔다, 판매하다" },
+      { id: 587, level: "4급", hanzi: "满", pinyin: "mǎn", meaning: "가득 차다, 가득하다" },
+      { id: 588, level: "3급", hanzi: "满意", pinyin: "mǎnyì", meaning: "만족하다, 만족스럽다, 흡족하다" },
+      { id: 589, level: "2급", hanzi: "慢", pinyin: "màn", meaning: "천천히 하다, 느리다" },
+      { id: 590, level: "2급", hanzi: "忙", pinyin: "máng", meaning: "바쁘다, 틈이 없다" },
+      { id: 591, level: "1급", hanzi: "猫", pinyin: "māo", meaning: "고양이" },
+      { id: 592, level: "4급", hanzi: "毛", pinyin: "máo", meaning: "털, 마오 [중국의 화폐 단위]" },
+      { id: 593, level: "4급", hanzi: "毛巾", pinyin: "máojīn", meaning: "수건, 타월" },
+      { id: 594, level: "3급", hanzi: "帽子", pinyin: "màozi", meaning: "모자" },
+      { id: 595, level: "1급", hanzi: "没关系", pinyin: "méi guānxi", meaning: "괜찮다, 상관없다, 문제없다" },
+      { id: 596, level: "1급", hanzi: "没有", pinyin: "méiyǒu", meaning: "없다, ~않다 [과거의 경험, 행위, 사실 따위를 부정함]" },
+      { id: 597, level: "2급", hanzi: "每", pinyin: "měi", meaning: "매, 마다" },
+      { id: 598, level: "4급", hanzi: "美丽", pinyin: "měilì", meaning: "아름답다, 예쁘다" },
+      { id: 599, level: "2급", hanzi: "妹妹", pinyin: "mèimei", meaning: "여동생" },
+      { id: 600, level: "2급", hanzi: "门", pinyin: "mén", meaning: "문, (출)입구, 현관" },
+      { id: 601, level: "4급", hanzi: "梦", pinyin: "mèng", meaning: "꿈을 꾸다, 꿈" },
+      { id: 602, level: "4급", hanzi: "迷路", pinyin: "mílù", meaning: "길을 잃다" },
+      { id: 603, level: "3급", hanzi: "米", pinyin: "mǐ", meaning: "미터(m), 쌀" },
+      { id: 604, level: "1급", hanzi: "米饭", pinyin: "mǐfàn", meaning: "(쌀)밥" },
+      { id: 605, level: "4급", hanzi: "密码", pinyin: "mìmǎ", meaning: "비밀번호, 암호" },
+      { id: 606, level: "4급", hanzi: "免费", pinyin: "miǎnfèi", meaning: "돈을 받지 않다, 무료로 하다" },
+      { id: 607, level: "3급", hanzi: "面包", pinyin: "miànbāo", meaning: "빵" },
+      { id: 608, level: "2급", hanzi: "面条", pinyin: "miàntiáo", meaning: "국수" },
+      { id: 609, level: "4급", hanzi: "秒", pinyin: "miǎo", meaning: "초" },
+      { id: 610, level: "4급", hanzi: "民族", pinyin: "mínzú", meaning: "민족" },
+      { id: 611, level: "1급", hanzi: "名字", pinyin: "míngzi", meaning: "이름" },
+      { id: 612, level: "3급", hanzi: "明白", pinyin: "míngbai", meaning: "알다, 이해하다" },
+      { id: 613, level: "1급", hanzi: "明天", pinyin: "míngtiān", meaning: "내일" },
+      { id: 614, level: "4급", hanzi: "母亲", pinyin: "mǔqīn", meaning: "어머니, 모친" },
+      { id: 615, level: "4급", hanzi: "目的", pinyin: "mùdì", meaning: "목적" }
+      { id: 616, level: "3급", hanzi: "拿", pinyin: "ná", meaning: "(손으로) 가지다, 쥐다, 잡다" },
+      { id: 617, level: "1급", hanzi: "哪", pinyin: "nǎ", meaning: "어느, 어떤" },
+      { id: 618, level: "1급", hanzi: "哪儿", pinyin: "nǎr", meaning: "어느 곳, 어디" },
+      { id: 619, level: "1급", hanzi: "那", pinyin: "nà", meaning: "그, 그것, 저, 저것, 그러면, 그렇다면" },
+      { id: 620, level: "3급", hanzi: "奶奶", pinyin: "nǎinai", meaning: "할머니" },
+      { id: 621, level: "4급", hanzi: "耐心", pinyin: "nàixīn", meaning: "인내심, 인내심이 강하다, 참을성이 있다" },
+      { id: 622, level: "2급", hanzi: "男", pinyin: "nán", meaning: "남자, 사내, 남성, 남자의" },
+      { id: 623, level: "3급", hanzi: "南", pinyin: "nán", meaning: "남, 남쪽" },
+      { id: 624, level: "3급", hanzi: "难", pinyin: "nán", meaning: "어렵다, 힘들다, 곤란하다" },
+      { id: 625, level: "4급", hanzi: "难道", pinyin: "nándào", meaning: "설마 ~란 말인가?, 설마 ~하겠는가?" },
+      { id: 626, level: "3급", hanzi: "难过", pinyin: "nánguò", meaning: "괴롭다, 고통스럽다" },
+      { id: 627, level: "4급", hanzi: "难受", pinyin: "nánshòu", meaning: "(몸이나 마음이) 불편하다, 참을 수 없다" },
+      { id: 628, level: "1급", hanzi: "呢", pinyin: "ne", meaning: "[의문문 끝에 쓰여 강조를 나타냄]" },
+      { id: 629, level: "4급", hanzi: "内", pinyin: "nèi", meaning: "안, 속, 내부" },
+      { id: 630, level: "4급", hanzi: "内容", pinyin: "nèiróng", meaning: "내용" },
+      { id: 631, level: "1급", hanzi: "能", pinyin: "néng", meaning: "조동사 ~할 수 있다" },
+      { id: 632, level: "4급", hanzi: "能力", pinyin: "nénglì", meaning: "능력, 역량" },
+      { id: 633, level: "1급", hanzi: "你", pinyin: "nǐ", meaning: "당신, 너" },
+      { id: 634, level: "1급", hanzi: "年", pinyin: "nián", meaning: "해, 년" },
+      { id: 635, level: "3급", hanzi: "年级", pinyin: "niánjí", meaning: "학년" },
+      { id: 636, level: "4급", hanzi: "年龄", pinyin: "niánlíng", meaning: "나이, 연령, 연세" },
+      { id: 637, level: "3급", hanzi: "年轻", pinyin: "niánqīng", meaning: "젊다, 어리다" },
+      { id: 638, level: "3급", hanzi: "鸟", pinyin: "niǎo", meaning: "새" },
+      { id: 639, level: "2급", hanzi: "您", pinyin: "nín", meaning: "당신, 귀하 [你의 존칭어]" },
+      { id: 640, level: "2급", hanzi: "牛奶", pinyin: "niúnǎi", meaning: "우유" },
+      { id: 641, level: "4급", hanzi: "弄", pinyin: "nòng", meaning: "하다, 행하다, 만들다, (손으로) 가지고 놀다" },
+      { id: 642, level: "3급", hanzi: "努力", pinyin: "nǔlì", meaning: "열심히 하다, 노력하다, 힘쓰다" },
+      { id: 643, level: "2급", hanzi: "女", pinyin: "nǚ", meaning: "여자, 여성, 여자의" },
+      { id: 644, level: "1급", hanzi: "女儿", pinyin: "nǚ'ér", meaning: "딸" },
+      { id: 645, level: "4급", hanzi: "暖和", pinyin: "nuǎnhuo", meaning: "따뜻하다, 따사롭다" },
+      { id: 646, level: "4급", hanzi: "偶尔", pinyin: "ǒu'ěr", meaning: "가끔, 때때로" },
+      { id: 647, level: "3급", hanzi: "爬山", pinyin: "pá shān", meaning: "등산하다, 산을 오르다" },
+      { id: 648, level: "4급", hanzi: "排队", pinyin: "páiduì", meaning: "줄을 서다, 순서대로 정렬하다" },
+      { id: 649, level: "4급", hanzi: "排列", pinyin: "páiliè", meaning: "배열하다, 정렬하다" },
+      { id: 650, level: "3급", hanzi: "盘子", pinyin: "pánzi", meaning: "쟁반" },
+      { id: 651, level: "4급", hanzi: "判断", pinyin: "pànduàn", meaning: "판단, 판단하다, 판정하다" },
+      { id: 652, level: "2급", hanzi: "旁边", pinyin: "pángbiān", meaning: "옆, 곁, 근처" },
+      { id: 653, level: "3급", hanzi: "胖", pinyin: "pàng", meaning: "(몸이) 뚱뚱하다" },
+      { id: 654, level: "2급", hanzi: "跑步", pinyin: "pǎobù", meaning: "조깅하다, 달리다" },
+      { id: 655, level: "4급", hanzi: "陪", pinyin: "péi", meaning: "모시다, 동반하다, 안내하다" },
+      { id: 656, level: "1급", hanzi: "朋友", pinyin: "péngyou", meaning: "친구" },
+      { id: 657, level: "4급", hanzi: "批评", pinyin: "pīpíng", meaning: "지적, 비판, 질책하다, 비판하다, 지적하다" },
+      { id: 658, level: "4급", hanzi: "皮肤", pinyin: "pífū", meaning: "피부" },
+      { id: 659, level: "3급", hanzi: "皮鞋", pinyin: "píxié", meaning: "(가죽) 구두" },
+      { id: 660, level: "3급", hanzi: "啤酒", pinyin: "píjiǔ", meaning: "맥주" },
+      { id: 661, level: "4급", hanzi: "脾气", pinyin: "píqi", meaning: "성격" },
+      { id: 662, level: "4급", hanzi: "篇", pinyin: "piān", meaning: "편, 장" },
+      { id: 663, level: "2급", hanzi: "便宜", pinyin: "piányi", meaning: "(값이) 싸다" },
+      { id: 664, level: "4급", hanzi: "骗", pinyin: "piàn", meaning: "속이다, 기만하다" },
+      { id: 665, level: "2급", hanzi: "票", pinyin: "piào", meaning: "표, 티켓" },
+      { id: 666, level: "1급", hanzi: "漂亮", pinyin: "piàoliang", meaning: "아름답다, 예쁘다" },
+      { id: 667, level: "4급", hanzi: "乒乓球", pinyin: "pīngpāngqiú", meaning: "탁구, 탁구공" },
+      { id: 668, level: "4급", hanzi: "平时", pinyin: "píngshí", meaning: "평소, 평상시, 보통 때" },
+      { id: 669, level: "1급", hanzi: "苹果", pinyin: "píngguǒ", meaning: "사과" },
+      { id: 670, level: "3급", hanzi: "瓶子", pinyin: "píngzi", meaning: "병" },
+      { id: 671, level: "4급", hanzi: "破", pinyin: "pò", meaning: "망가지다, 파손되다, 찢다, 깨다" },
+      { id: 672, level: "4급", hanzi: "葡萄", pinyin: "pútao", meaning: "포도" },
+      { id: 673, level: "4급", hanzi: "普遍", pinyin: "pǔbiàn", meaning: "보편적이다, 일반적이다" },
+      { id: 674, level: "4급", hanzi: "普通话", pinyin: "pǔtōnghuà", meaning: "현대 표준 중국어" }
+      { id: 675, level: "1급", hanzi: "七", pinyin: "qī", meaning: "7, 일곱" },
+      { id: 676, level: "2급", hanzi: "妻子", pinyin: "qīzi", meaning: "아내" },
+      { id: 677, level: "4급", hanzi: "其次", pinyin: "qícì", meaning: "다음, 그 다음" },
+      { id: 678, level: "3급", hanzi: "其实", pinyin: "qíshí", meaning: "사실, 실은" },
+      { id: 679, level: "3급", hanzi: "其他", pinyin: "qítā", meaning: "다른 사물(사람), 기타" },
+      { id: 680, level: "4급", hanzi: "其中", pinyin: "qízhōng", meaning: "그 중에, 그 안에" },
+      { id: 681, level: "3급", hanzi: "奇怪", pinyin: "qíguài", meaning: "이상하다, 괴이하다, 의아하다" },
+      { id: 682, level: "3급", hanzi: "骑", pinyin: "qí", meaning: "(동물·자전거 등에) 타다" },
+      { id: 683, level: "2급", hanzi: "起床", pinyin: "qǐchuáng", meaning: "(잠자리에서) 일어나다, 기상하다" },
+      { id: 684, level: "3급", hanzi: "起飞", pinyin: "qǐfēi", meaning: "(비행기, 로켓 등이) 이륙하다" },
+      { id: 685, level: "3급", hanzi: "起来", pinyin: "qǐlái / qilai", meaning: "(잠자리에서) 일어나다 / 동사 뒤에 쓰여 어림짐작하거나 어떤 일에 대한 견해를 나타냄" },
+      { id: 686, level: "4급", hanzi: "气候", pinyin: "qìhòu", meaning: "기후" },
+      { id: 687, level: "2급", hanzi: "千", pinyin: "qiān", meaning: "1000, 천" },
+      { id: 688, level: "4급", hanzi: "千万", pinyin: "qiānwàn", meaning: "절대로, 제발, 부디" },
+      { id: 689, level: "2급", hanzi: "铅笔", pinyin: "qiānbǐ", meaning: "연필" },
+      { id: 690, level: "4급", hanzi: "签证", pinyin: "qiānzhèng", meaning: "비자, 사증" },
+      { id: 691, level: "1급", hanzi: "前面", pinyin: "qiánmiàn", meaning: "앞, 앞쪽" },
+      { id: 692, level: "1급", hanzi: "钱", pinyin: "qián", meaning: "돈" },
+      { id: 693, level: "4급", hanzi: "敲", pinyin: "qiāo", meaning: "두드리다, 치다, 때리다" },
+      { id: 694, level: "4급", hanzi: "桥", pinyin: "qiáo", meaning: "다리, 교량" },
+      { id: 695, level: "4급", hanzi: "巧克力", pinyin: "qiǎokèlì", meaning: "초콜릿" },
+      { id: 696, level: "4급", hanzi: "亲戚", pinyin: "qīnqi", meaning: "친척" },
+      { id: 697, level: "4급", hanzi: "轻", pinyin: "qīng", meaning: "가볍다" },
+      { id: 698, level: "4급", hanzi: "轻松", pinyin: "qīngsōng", meaning: "홀가분하다, 가볍다, 부담이 없다, 가뿐하다" },
+      { id: 699, level: "3급", hanzi: "清楚", pinyin: "qīngchu", meaning: "분명하다, 명백하다" },
+      { id: 700, level: "4급", hanzi: "情况", pinyin: "qíngkuàng", meaning: "상황, 정황, 사정" },
+      { id: 701, level: "2급", hanzi: "晴", pinyin: "qíng", meaning: "맑다, 개다" },
+      { id: 702, level: "1급", hanzi: "请", pinyin: "qǐng", meaning: "초대하다, (상대가 어떤 일을 하기 바라는 의미로) ~하세요" },
+      { id: 703, level: "3급", hanzi: "请假", pinyin: "qǐngjià", meaning: "휴가를 신청하다" },
+      { id: 704, level: "4급", hanzi: "穷", pinyin: "qióng", meaning: "빈곤하다, 가난하다" },
+      { id: 705, level: "3급", hanzi: "秋", pinyin: "qiū", meaning: "가을" },
+      { id: 706, level: "4급", hanzi: "区别", pinyin: "qūbié", meaning: "차이, 구별, 구별하다" },
+      { id: 707, level: "4급", hanzi: "取", pinyin: "qǔ", meaning: "출금하다, 취하다, 가지다" },
+      { id: 708, level: "1급", hanzi: "去", pinyin: "qù", meaning: "가다" },
+      { id: 709, level: "2급", hanzi: "去年", pinyin: "qùnián", meaning: "작년" },
+      { id: 710, level: "4급", hanzi: "全部", pinyin: "quánbù", meaning: "전부의, 전체의, 전부, 전체, 모두" },
+      { id: 711, level: "4급", hanzi: "缺点", pinyin: "quēdiǎn", meaning: "단점, 결점, 부족한 점" },
+      { id: 712, level: "4급", hanzi: "缺少", pinyin: "quēshǎo", meaning: "부족하다, 모자라다" },
+      { id: 713, level: "4급", hanzi: "却", pinyin: "què", meaning: "오히려, 도리어" },
+      { id: 714, level: "4급", hanzi: "确实", pinyin: "quèshí", meaning: "확실히, 틀림없이" },
+      { id: 715, level: "3급", hanzi: "裙子", pinyin: "qúnzi", meaning: "치마, 스커트" },
+      { id: 716, level: "4급", hanzi: "然而", pinyin: "rán'ér", meaning: "하지만, 그러나" },
+      { id: 717, level: "3급", hanzi: "然后", pinyin: "ránhòu", meaning: "그다음에, 그런 후에, 연후에" },
+      { id: 718, level: "2급", hanzi: "让", pinyin: "ràng", meaning: "~하게 하다" },
+      { id: 719, level: "1급", hanzi: "热", pinyin: "rè", meaning: "덥다, 뜨겁다" },
+      { id: 720, level: "4급", hanzi: "热闹", pinyin: "rènao", meaning: "(광경이나 분위기가) 떠들썩하다, 번화하다" },
+      { id: 721, level: "3급", hanzi: "热情", pinyin: "rèqíng", meaning: "열정적이다, 친절하다, 다정하다, 열정, 열의" },
+      { id: 722, level: "1급", hanzi: "人", pinyin: "rén", meaning: "사람, 인간" },
+      { id: 723, level: "1급", hanzi: "认识", pinyin: "rènshi", meaning: "알다, 인식하다, 인식" },
+      { id: 724, level: "3급", hanzi: "认为", pinyin: "rènwéi", meaning: "여기다, 생각하다" },
+      { id: 725, level: "3급", hanzi: "认真", pinyin: "rènzhēn", meaning: "착실하다, 열심히 하다, 진지하다, 진솔하다" },
+      { id: 726, level: "4급", hanzi: "任何", pinyin: "rènhé", meaning: "어떠한, 무슨" },
+      { id: 727, level: "4급", hanzi: "任务", pinyin: "rènwu", meaning: "임무, 책무" },
+      { id: 728, level: "4급", hanzi: "扔", pinyin: "rēng", meaning: "내버리다, 포기하다" },
+      { id: 729, level: "4급", hanzi: "仍然", pinyin: "réngrán", meaning: "여전히, 변함없이, 아직도" },
+      { id: 730, level: "2급", hanzi: "日", pinyin: "rì", meaning: "일, 날" },
+      { id: 731, level: "4급", hanzi: "日记", pinyin: "rìjì", meaning: "일기, 일지" },
+      { id: 732, level: "3급", hanzi: "容易", pinyin: "róngyì", meaning: "쉽다, 용이하다" },
+      { id: 733, level: "3급", hanzi: "如果", pinyin: "rúguǒ", meaning: "만약, 만일" },
+      { id: 734, level: "4급", hanzi: "入口", pinyin: "rùkǒu", meaning: "입구" },
+      { id: 735, level: "1급", hanzi: "三", pinyin: "sān", meaning: "3, 셋" },
+      { id: 736, level: "3급", hanzi: "伞", pinyin: "sǎn", meaning: "우산" },
+      { id: 737, level: "4급", hanzi: "散步", pinyin: "sànbù", meaning: "산책하다, 산보하다" },
+      { id: 738, level: "4급", hanzi: "森林", pinyin: "sēnlín", meaning: "삼림, 숲" },
+      { id: 739, level: "4급", hanzi: "沙发", pinyin: "shāfā", meaning: "소파" },
+      { id: 740, level: "4급", hanzi: "伤心", pinyin: "shāngxīn", meaning: "슬퍼하다, 상심하다" },
+      { id: 741, level: "1급", hanzi: "商店", pinyin: "shāngdiàn", meaning: "상점" },
+      { id: 742, level: "4급", hanzi: "商量", pinyin: "shāngliang", meaning: "상의하다, 의논하다" },
+      { id: 743, level: "1급", hanzi: "上", pinyin: "shang / shàng", meaning: "~위(에), ~에 / 먼저의, 앞의, 가다, (어떤 일을) 하다" },
+      { id: 744, level: "2급", hanzi: "上班", pinyin: "shàngbān", meaning: "출근하다" },
+      { id: 745, level: "3급", hanzi: "上网", pinyin: "shàngwǎng", meaning: "인터넷하다, 인터넷을 연결하다" },
+      { id: 746, level: "1급", hanzi: "上午", pinyin: "shàngwǔ", meaning: "오전" },
+      { id: 747, level: "4급", hanzi: "稍微", pinyin: "shāowēi", meaning: "조금, 약간" },
+      { id: 748, level: "4급", hanzi: "勺子", pinyin: "sháozi", meaning: "숟가락, 국자" },
+      { id: 749, level: "1급", hanzi: "少", pinyin: "shǎo", meaning: "적다" },
+      { id: 750, level: "4급", hanzi: "社会", pinyin: "shèhuì", meaning: "사회" },
+      { id: 751, level: "1급", hanzi: "谁", pinyin: "shéi", meaning: "누구" },
+      { id: 752, level: "4급", hanzi: "申请", pinyin: "shēnqǐng", meaning: "신청하다" },
+      { id: 753, level: "2급", hanzi: "身体", pinyin: "shēntǐ", meaning: "몸, 신체" },
+      { id: 754, level: "4급", hanzi: "深", pinyin: "shēn", meaning: "깊다" },
+      { id: 755, level: "1급", hanzi: "什么", pinyin: "shénme", meaning: "무슨, 무엇, 어떤" },
+      { id: 756, level: "4급", hanzi: "甚至", pinyin: "shènzhì", meaning: "심지어, ~까지도, ~조차도" },
+      { id: 757, level: "2급", hanzi: "生病", pinyin: "shēngbìng", meaning: "병이 나다, 병에 걸리다" },
+      { id: 758, level: "4급", hanzi: "生活", pinyin: "shēnghuó", meaning: "생활, 살다" },
+      { id: 759, level: "4급", hanzi: "生命", pinyin: "shēngmìng", meaning: "생명, 목숨" },
+      { id: 760, level: "3급", hanzi: "生气", pinyin: "shēngqì", meaning: "화내다, 성나다" },
+      { id: 761, level: "2급", hanzi: "生日", pinyin: "shēngrì", meaning: "생일" },
+      { id: 762, level: "4급", hanzi: "生意", pinyin: "shēngyi", meaning: "장사, 영업, 사업" },
+      { id: 763, level: "3급", hanzi: "声音", pinyin: "shēngyīn", meaning: "목소리, 소리" },
+      { id: 764, level: "4급", hanzi: "省", pinyin: "shěng", meaning: "아끼다, 절약하다, 성(직할시)" },
+      { id: 765, level: "4급", hanzi: "剩", pinyin: "shèng", meaning: "남다, 남기다" },
+      { id: 766, level: "4급", hanzi: "失败", pinyin: "shībài", meaning: "실패하다" },
+      { id: 767, level: "4급", hanzi: "失望", pinyin: "shīwàng", meaning: "실망하다, 희망을 잃다" },
+      { id: 768, level: "4급", hanzi: "师傅", pinyin: "shīfu", meaning: "기사님, 선생님" },
+      { id: 769, level: "1급", hanzi: "十", pinyin: "shí", meaning: "10, 열" },
+      { id: 770, level: "4급", hanzi: "十分", pinyin: "shífēn", meaning: "매우, 아주, 대단히" },
+      { id: 771, level: "1급", hanzi: "时候", pinyin: "shíhou", meaning: "때, 시각, 무렵" },
+      { id: 772, level: "2급", hanzi: "时间", pinyin: "shíjiān", meaning: "시간, (시각과 시각 사이의) 동안" },
+      { id: 773, level: "4급", hanzi: "实际", pinyin: "shíjì", meaning: "실제적이다, 구체적이다" },
+      { id: 774, level: "4급", hanzi: "实在", pinyin: "shízai / shízài", meaning: "성실하다, 착실하다 / 정말, 확실히, 참으로" },
+      { id: 775, level: "4급", hanzi: "使", pinyin: "shǐ", meaning: "(~에게) ~시키다, ~하게 하다" },
+      { id: 776, level: "4급", hanzi: "使用", pinyin: "shǐyòng", meaning: "사용하다, 쓰다" },
+      { id: 777, level: "4급", hanzi: "世纪", pinyin: "shìjì", meaning: "세기" },
+      { id: 778, level: "3급", hanzi: "世界", pinyin: "shìjiè", meaning: "세계" },
+      { id: 779, level: "2급", hanzi: "事情", pinyin: "shìqing", meaning: "일, 사건" },
+      { id: 780, level: "3급", hanzi: "试", pinyin: "shì", meaning: "시험 삼아 해 보다, 시험하다" },
+      { id: 781, level: "1급", hanzi: "是", pinyin: "shì", meaning: "~이다, ~입니다" },
+      { id: 782, level: "4급", hanzi: "是否", pinyin: "shìfǒu", meaning: "~인지 아닌지" },
+      { id: 783, level: "4급", hanzi: "适合", pinyin: "shìhé", meaning: "알맞다, 적절하다, 부합하다" },
+      { id: 784, level: "4급", hanzi: "适应", pinyin: "shìyìng", meaning: "적응하다" },
+      { id: 785, level: "4급", hanzi: "收", pinyin: "shōu", meaning: "받다, 접수하다, 받아들이다" },
+      { id: 786, level: "4급", hanzi: "收入", pinyin: "shōurù", meaning: "소득, 수입" },
+      { id: 787, level: "4급", hanzi: "收拾", pinyin: "shōushi", meaning: "정리하다, 정돈하다, 수습하다" },
+      { id: 788, level: "2급", hanzi: "手表", pinyin: "shǒubiǎo", meaning: "손목시계" },
+      { id: 789, level: "2급", hanzi: "手机", pinyin: "shǒujī", meaning: "휴대폰" },
+      { id: 790, level: "4급", hanzi: "首都", pinyin: "shǒudū", meaning: "수도" },
+      { id: 791, level: "4급", hanzi: "首先", pinyin: "shǒuxiān", meaning: "맨 먼저, 가장 먼저" },
+      { id: 792, level: "4급", hanzi: "受不了", pinyin: "shòubuliǎo", meaning: "견딜 수 없다, 참을 수 없다" },
+      { id: 793, level: "4급", hanzi: "受到", pinyin: "shòudào", meaning: "받다, 얻다" },
+      { id: 794, level: "4급", hanzi: "售货员", pinyin: "shòuhuòyuán", meaning: "판매원" },
+      { id: 795, level: "3급", hanzi: "瘦", pinyin: "shòu", meaning: "마르다, 여위다" },
+      { id: 796, level: "1급", hanzi: "书", pinyin: "shū", meaning: "책" },
+      { id: 797, level: "3급", hanzi: "叔叔", pinyin: "shūshu", meaning: "삼촌, 작은 아버지" },
+      { id: 798, level: "3급", hanzi: "舒服", pinyin: "shūfu", meaning: "(몸·마음이) 편안하다, 쾌적하다" },
+      { id: 799, level: "4급", hanzi: "输", pinyin: "shū", meaning: "지다, 패하다, 잃다" },
+      { id: 800, level: "4급", hanzi: "熟悉", pinyin: "shúxī", meaning: "익숙하다, 잘 알다" },
+      { id: 801, level: "3급", hanzi: "树", pinyin: "shù", meaning: "나무, 수목" },
+      { id: 802, level: "4급", hanzi: "数量", pinyin: "shùliàng", meaning: "수량, 양, 수효" },
+      { id: 803, level: "3급", hanzi: "数学", pinyin: "shùxué", meaning: "수학" },
+      { id: 804, level: "4급", hanzi: "数字", pinyin: "shùzì", meaning: "숫자, 디지털" },
+      { id: 805, level: "3급", hanzi: "刷牙", pinyin: "shuāyá", meaning: "이를 닦다, 양치질하다" },
+      { id: 806, level: "4급", hanzi: "帅", pinyin: "shuài", meaning: "잘생기다" },
+      { id: 807, level: "3급", hanzi: "双", pinyin: "shuāng", meaning: "짝, 켤레, 쌍, 두 개의, 쌍의" },
+      { id: 808, level: "1급", hanzi: "水", pinyin: "shuǐ", meaning: "물" },
+      { id: 809, level: "1급", hanzi: "水果", pinyin: "shuǐguǒ", meaning: "과일" },
+      { id: 810, level: "3급", hanzi: "水平", pinyin: "shuǐpíng", meaning: "수준" },
+      { id: 811, level: "1급", hanzi: "睡觉", pinyin: "shuìjiào", meaning: "(잠을) 자다" },
+      { id: 812, level: "4급", hanzi: "顺便", pinyin: "shùnbiàn", meaning: "겸사겸사, ~하는 김에" },
+      { id: 813, level: "4급", hanzi: "顺利", pinyin: "shùnlì", meaning: "순조롭다, 일이 잘 되어가다" },
+      { id: 814, level: "4급", hanzi: "顺序", pinyin: "shùnxù", meaning: "순서, 차례, 순번, 순차" },
+      { id: 815, level: "1급", hanzi: "说", pinyin: "shuō", meaning: "말하다" },
+      { id: 816, level: "2급", hanzi: "说话", pinyin: "shuōhuà", meaning: "말하다, 이야기하다" },
+      { id: 817, level: "4급", hanzi: "说明", pinyin: "shuōmíng", meaning: "설명하다, 해설하다" },
+      { id: 818, level: "4급", hanzi: "硕士", pinyin: "shuòshì", meaning: "석사(학위)" },
+      { id: 819, level: "3급", hanzi: "司机", pinyin: "sījī", meaning: "(자동차·기차 등의) 기사, 운전사, 기관사" },
+      { id: 820, level: "4급", hanzi: "死", pinyin: "sǐ", meaning: "죽다, 생명을 잃다, ~해 죽겠다" },
+      { id: 821, level: "1급", hanzi: "四", pinyin: "sì", meaning: "4, 넷" },
+      { id: 822, level: "2급", hanzi: "送", pinyin: "sòng", meaning: "배웅하다, 선물하다" },
+      { id: 823, level: "4급", hanzi: "速度", pinyin: "sùdù", meaning: "속도" },
+      { id: 824, level: "4급", hanzi: "塑料袋", pinyin: "sùliàodài", meaning: "비닐봉지" },
+      { id: 825, level: "4급", hanzi: "酸", pinyin: "suān", meaning: "(맛·냄새 등이) 시다, 시큼하다" },
+      { id: 826, level: "2급", hanzi: "虽然A但是B", pinyin: "suīrán A dànshì B", meaning: "비록 A하지만, 그러나 B하다" },
+      { id: 827, level: "4급", hanzi: "随便", pinyin: "suíbiàn", meaning: "마음대로, 좋을 대로" },
+      { id: 828, level: "4급", hanzi: "随着", pinyin: "suízhe", meaning: "~따라서" },
+      { id: 829, level: "1급", hanzi: "岁", pinyin: "suì", meaning: "살, 세 [나이를 세는 단위]" },
+      { id: 830, level: "4급", hanzi: "孙子", pinyin: "sūnzi", meaning: "손자" },
+      { id: 831, level: "4급", hanzi: "所有", pinyin: "suǒyǒu", meaning: "모든, 전부의" },
+      { id: 832, level: "1급", hanzi: "他", pinyin: "tā", meaning: "그, 그 사람" },
+      { id: 833, level: "2급", hanzi: "它", pinyin: "tā", meaning: "그것, 저것 [사람 이외의 것을 나타냄]" },
+      { id: 834, level: "1급", hanzi: "她", pinyin: "tā", meaning: "그녀, 그 여자" },
+      { id: 835, level: "4급", hanzi: "台", pinyin: "tái", meaning: "대 [기계·차량·설비 등을 세는 단위]" },
+      { id: 836, level: "4급", hanzi: "抬", pinyin: "tái", meaning: "(두 사람 이상이) 함께 들다, 맞들다" },
+      { id: 837, level: "1급", hanzi: "太", pinyin: "tài", meaning: "너무" },
+      { id: 838, level: "3급", hanzi: "太阳", pinyin: "tàiyáng", meaning: "해, 태양" },
+      { id: 839, level: "4급", hanzi: "态度", pinyin: "tàidu", meaning: "태도" },
+      { id: 840, level: "4급", hanzi: "谈", pinyin: "tán", meaning: "이야기하다, 말하다" },
+      { id: 841, level: "4급", hanzi: "弹钢琴", pinyin: "tán gāngqín", meaning: "피아노를 치다" },
+      { id: 842, level: "4급", hanzi: "汤", pinyin: "tāng", meaning: "국물, 탕, 국" },
+      { id: 843, level: "4급", hanzi: "糖", pinyin: "táng", meaning: "설탕, 사탕" },
+      { id: 844, level: "4급", hanzi: "躺", pinyin: "tǎng", meaning: "눕다, 드러눕다" },
+      { id: 845, level: "4급", hanzi: "趟", pinyin: "tàng", meaning: "번, 차례 [왕래한 횟수를 세는 데 쓰임]" },
+      { id: 846, level: "4급", hanzi: "讨论", pinyin: "tǎolùn", meaning: "토론하다" },
+      { id: 847, level: "4급", hanzi: "讨厌", pinyin: "tǎoyàn", meaning: "싫어하다, 미워하다" },
+      { id: 848, level: "3급", hanzi: "疼", pinyin: "téng", meaning: "아프다" },
+      { id: 849, level: "3급", hanzi: "特别", pinyin: "tèbié", meaning: "특히, 더욱" },
+      { id: 850, level: "4급", hanzi: "特点", pinyin: "tèdiǎn", meaning: "특징, 특색" },
+      { id: 851, level: "2급", hanzi: "踢足球", pinyin: "tī zúqiú", meaning: "축구 하다" },
+      { id: 852, level: "4급", hanzi: "提", pinyin: "tí", meaning: "언급하다" },
+      { id: 853, level: "3급", hanzi: "提高", pinyin: "tígāo", meaning: "(위치·수준·질·수량 등을) 향상시키다, 제고하다" },
+      { id: 854, level: "4급", hanzi: "提供", pinyin: "tígōng", meaning: "제공하다, 공급하다, 내놓다" },
+      { id: 855, level: "4급", hanzi: "提前", pinyin: "tíqián", meaning: "(예정된 시간·위치를) 앞당기다" },
+      { id: 856, level: "4급", hanzi: "提醒", pinyin: "tíxǐng", meaning: "일깨우다, 깨우치다, 주의를 환기시키다" },
+      { id: 857, level: "2급", hanzi: "题", pinyin: "tí", meaning: "문제, 제목" },
+      { id: 858, level: "3급", hanzi: "体育", pinyin: "tǐyù", meaning: "체육, 스포츠, 운동" },
+      { id: 859, level: "1급", hanzi: "天气", pinyin: "tiānqì", meaning: "날씨" },
+      { id: 860, level: "3급", hanzi: "甜", pinyin: "tián", meaning: "달다, 달콤하다" },
+      { id: 861, level: "4급", hanzi: "填空", pinyin: "tiánkòng", meaning: "괄호를 채우다, 빈칸에 써 넣다" },
+      { id: 862, level: "3급", hanzi: "条", pinyin: "tiáo", meaning: "벌 [바지·치마를 세는 단위], [가늘고 긴 것을 세는 단위]" },
+      { id: 863, level: "4급", hanzi: "条件", pinyin: "tiáojiàn", meaning: "조건" },
+      { id: 864, level: "2급", hanzi: "跳舞", pinyin: "tiàowǔ", meaning: "춤을 추다" },
+      { id: 865, level: "1급", hanzi: "听", pinyin: "tīng", meaning: "듣다" },
+      { id: 866, level: "4급", hanzi: "停", pinyin: "tíng", meaning: "정지하다, 멎다, 서다, 멈추다" },
+      { id: 867, level: "4급", hanzi: "挺", pinyin: "tǐng", meaning: "매우, 아주" },
+      { id: 868, level: "4급", hanzi: "通过", pinyin: "tōngguò", meaning: "통과하다, ~을 통해" },
+      { id: 869, level: "4급", hanzi: "通知", pinyin: "tōngzhī", meaning: "통지, 통지서, 통지하다, 알리다" },
+      { id: 870, level: "4급", hanzi: "同情", pinyin: "tóngqíng", meaning: "동정하다, 찬성하다, 공감하다" },
+      { id: 871, level: "4급", hanzi: "同时", pinyin: "tóngshí", meaning: "동시, 같은 시간, 동시에" },
+      { id: 872, level: "3급", hanzi: "同事", pinyin: "tóngshì", meaning: "동료" },
+      { id: 873, level: "1급", hanzi: "同学", pinyin: "tóngxué", meaning: "학교 친구, 학우, 동창" },
+      { id: 874, level: "3급", hanzi: "同意", pinyin: "tóngyì", meaning: "동의하다, 찬성하다" },
+      { id: 875, level: "3급", hanzi: "头发", pinyin: "tóufa", meaning: "머리카락, 두발" },
+      { id: 876, level: "3급", hanzi: "突然", pinyin: "tūrán", meaning: "갑자기, 문득, (상황이) 갑작스럽다, 난데없다" },
+      { id: 877, level: "3급", hanzi: "图书馆", pinyin: "túshūguǎn", meaning: "도서관" },
+      { id: 878, level: "4급", hanzi: "推", pinyin: "tuī", meaning: "밀다" },
+      { id: 879, level: "4급", hanzi: "推迟", pinyin: "tuīchí", meaning: "뒤로 미루다, 늦추다, 연기하다" },
+      { id: 880, level: "3급", hanzi: "腿", pinyin: "tuǐ", meaning: "다리" },
+      { id: 881, level: "4급", hanzi: "脱", pinyin: "tuō", meaning: "벗다" },
+      { id: 882, level: "4급", hanzi: "袜子", pinyin: "wàzi", meaning: "양말, 스타킹" },
+      { id: 883, level: "2급", hanzi: "外", pinyin: "wài", meaning: "밖, 바깥, 겉, ~이외" },
+      { id: 884, level: "2급", hanzi: "完", pinyin: "wán", meaning: "완성하다, 마치다" },
+      { id: 885, level: "3급", hanzi: "完成", pinyin: "wánchéng", meaning: "완성하다, 완수하다" },
+      { id: 886, level: "4급", hanzi: "完全", pinyin: "wánquán", meaning: "완전히, 전적으로" },
+      { id: 887, level: "2급", hanzi: "玩", pinyin: "wán", meaning: "하다, 놀다, 즐기다" },
+      { id: 888, level: "2급", hanzi: "晚上", pinyin: "wǎnshang", meaning: "저녁, 밤" },
+      { id: 889, level: "3급", hanzi: "碗", pinyin: "wǎn", meaning: "그릇, 사발, 공기" },
+      { id: 890, level: "3급", hanzi: "万", pinyin: "wàn", meaning: "10000, 만" },
+      { id: 891, level: "4급", hanzi: "网球", pinyin: "wǎngqiú", meaning: "테니스" },
+      { id: 892, level: "4급", hanzi: "网站", pinyin: "wǎngzhàn", meaning: "(인터넷) 웹사이트" },
+      { id: 893, level: "2급", hanzi: "往", pinyin: "wǎng", meaning: "~쪽으로, ~을 향해" },
+      { id: 894, level: "4급", hanzi: "往往", pinyin: "wǎngwǎng", meaning: "자주, 종종, 왕왕, 흔히" },
+      { id: 895, level: "3급", hanzi: "忘记", pinyin: "wàngjì", meaning: "(지난 일을) 잊어버리다" },
+      { id: 896, level: "4급", hanzi: "危险", pinyin: "wēixiǎn", meaning: "위험하다" },
+      { id: 897, level: "4급", hanzi: "卫生间", pinyin: "wèishēngjiān", meaning: "화장실" },
+      { id: 898, level: "3급", hanzi: "为", pinyin: "wèi", meaning: "~에게, ~을 위해" },
+      { id: 899, level: "3급", hanzi: "为了", pinyin: "wèile", meaning: "~하기 위하여" },
+      { id: 900, level: "2급", hanzi: "为什么", pinyin: "wèi shénme", meaning: "왜, 무엇 때문에, 어째서" },
+      { id: 901, level: "3급", hanzi: "位", pinyin: "wèi", meaning: "분" },
+      { id: 902, level: "4급", hanzi: "味道", pinyin: "wèidao", meaning: "맛" },
+      { id: 903, level: "1급", hanzi: "喂", pinyin: "wéi", meaning: "(전화상에서) 여보세요" },
+      { id: 904, level: "4급", hanzi: "温度", pinyin: "wēndù", meaning: "온도" },
+      { id: 905, level: "3급", hanzi: "文化", pinyin: "wénhuà", meaning: "문화" },
+      { id: 906, level: "4급", hanzi: "文章", pinyin: "wénzhāng", meaning: "글, 문장" },
+      { id: 907, level: "2급", hanzi: "问", pinyin: "wèn", meaning: "묻다, 질문하다" },
+      { id: 908, level: "2급", hanzi: "问题", pinyin: "wèntí", meaning: "문제" },
+      { id: 909, level: "1급", hanzi: "我", pinyin: "wǒ", meaning: "나" },
+      { id: 910, level: "1급", hanzi: "我们", pinyin: "wǒmen", meaning: "우리" },
+      { id: 911, level: "4급", hanzi: "污染", pinyin: "wūrǎn", meaning: "오염, 오염시키다" },
+      { id: 912, level: "4급", hanzi: "无", pinyin: "wú", meaning: "없다" },
+      { id: 913, level: "4급", hanzi: "无聊", pinyin: "wúliáo", meaning: "따분하다, 무료하다" },
+      { id: 914, level: "4급", hanzi: "无论", pinyin: "wúlùn", meaning: "~에 관계없이, ~을 막론하고, ~을 따지지 않고" },
+      { id: 915, level: "1급", hanzi: "五", pinyin: "wǔ", meaning: "5, 다섯" },
+      { id: 916, level: "4급", hanzi: "误会", pinyin: "wùhuì", meaning: "오해, 오해하다" },
+      { id: 917, level: "3급", hanzi: "西", pinyin: "xī", meaning: "서, 서쪽" },
+      { id: 918, level: "2급", hanzi: "西瓜", pinyin: "xīguā", meaning: "수박" },
+      { id: 919, level: "4급", hanzi: "西红柿", pinyin: "xīhóngshì", meaning: "토마토" },
+      { id: 920, level: "4급", hanzi: "吸引", pinyin: "xīyǐn", meaning: "끌어당기다, 매료시키다, 흡인하다, 빨아당기다" },
+      { id: 921, level: "2급", hanzi: "希望", pinyin: "xīwàng", meaning: "바라다, 희망하다" },
+      { id: 922, level: "3급", hanzi: "习惯", pinyin: "xíguàn", meaning: "습관, 버릇, 습관이 되다" },
+      { id: 923, level: "2급", hanzi: "洗", pinyin: "xǐ", meaning: "씻다, 빨다" },
+      { id: 924, level: "3급", hanzi: "洗手间", pinyin: "xǐshǒujiān", meaning: "화장실" },
+      { id: 925, level: "3급", hanzi: "洗澡", pinyin: "xǐzǎo", meaning: "샤워하다, 몸을 씻다, 목욕하다" },
+      { id: 926, level: "1급", hanzi: "喜欢", pinyin: "xǐhuan", meaning: "좋아하다" },
+      { id: 927, level: "1급", hanzi: "下", pinyin: "xià", meaning: "아래, 다음, 나중, (눈 또는 비가) 내리다" },
+      { id: 928, level: "1급", hanzi: "下午", pinyin: "xiàwǔ", meaning: "오후" },
+      { id: 929, level: "1급", hanzi: "下雨", pinyin: "xiàyǔ", meaning: "비가 오다(내리다)" },
+      { id: 930, level: "3급", hanzi: "夏", pinyin: "xià", meaning: "여름" },
+      { id: 931, level: "3급", hanzi: "先", pinyin: "xiān", meaning: "먼저, 우선" },
+      { id: 932, level: "1급", hanzi: "先生", pinyin: "xiānsheng", meaning: "선생, 씨 [성인 남자를 부르는 호칭]" },
+      { id: 933, level: "4급", hanzi: "咸", pinyin: "xián", meaning: "짜다" },
+      { id: 934, level: "4급", hanzi: "现金", pinyin: "xiànjīn", meaning: "현금" },
+      { id: 935, level: "1급", hanzi: "现在", pinyin: "xiànzài", meaning: "지금, 현재" },
+      { id: 936, level: "4급", hanzi: "羡慕", pinyin: "xiànmù", meaning: "부러워하다, 흠모하다" },
+      { id: 937, level: "4급", hanzi: "相反", pinyin: "xiāngfǎn", meaning: "반대로, 거꾸로, 반대되다, 상반되다" },
+      { id: 938, level: "4급", hanzi: "相同", pinyin: "xiāngtóng", meaning: "같다, 똑같다, 일치하다" },
+      { id: 939, level: "3급", hanzi: "相信", pinyin: "xiāngxìn", meaning: "믿다, 신임하다, 신뢰하다" },
+      { id: 940, level: "4급", hanzi: "香", pinyin: "xiāng", meaning: "향기롭다, (음식이) 맛있다" },
+      { id: 941, level: "3급", hanzi: "香蕉", pinyin: "xiāngjiāo", meaning: "바나나" },
+      { id: 942, level: "4급", hanzi: "详细", pinyin: "xiángxì", meaning: "상세하다, 자세하다" },
+      { id: 943, level: "4급", hanzi: "响", pinyin: "xiǎng", meaning: "소리가 나다, 울리다" },
+      { id: 944, level: "1급", hanzi: "想", pinyin: "xiǎng", meaning: "~하고 싶다, ~하려고 하다, 생각하다" },
+      { id: 945, level: "3급", hanzi: "向", pinyin: "xiàng", meaning: "~(으)로, ~에게, ~을 향하여" },
+      { id: 946, level: "3급", hanzi: "像", pinyin: "xiàng", meaning: "닮다, 같다, 비슷하다" },
+      { id: 947, level: "4급", hanzi: "橡皮", pinyin: "xiàngpí", meaning: "지우개" },
+      { id: 948, level: "4급", hanzi: "消息", pinyin: "xiāoxi", meaning: "소식, 뉴스, 정보" },
+      { id: 949, level: "1급", hanzi: "小", pinyin: "xiǎo", meaning: "작다, (나이가) 어리다" },
+      { id: 950, level: "4급", hanzi: "小吃", pinyin: "xiǎochī", meaning: "간식, 간단한 음식" },
+      { id: 951, level: "4급", hanzi: "小伙子", pinyin: "xiǎohuǒzi", meaning: "청년, 총각, 젊은이" },
+      { id: 952, level: "1급", hanzi: "小姐", pinyin: "xiǎojiě", meaning: "아가씨, 양, 미스 [미혼 여성을 부르는 호칭]" },
+      { id: 953, level: "2급", hanzi: "小时", pinyin: "xiǎoshí", meaning: "시간 [시간 단위]" },
+      { id: 954, level: "4급", hanzi: "小说", pinyin: "xiǎoshuō", meaning: "소설" },
+      { id: 955, level: "3급", hanzi: "小心", pinyin: "xiǎoxīn", meaning: "조심하다, 주의하다" },
+      { id: 956, level: "3급", hanzi: "校长", pinyin: "xiàozhǎng", meaning: "학교장(교장, 학장, 총장)" },
+      { id: 957, level: "2급", hanzi: "笑", pinyin: "xiào", meaning: "웃다, 웃음을 짓다" },
+      { id: 958, level: "4급", hanzi: "笑话", pinyin: "xiàohuà", meaning: "농담, 우스갯소리" },
+      { id: 959, level: "4급", hanzi: "效果", pinyin: "xiàoguǒ", meaning: "효과" },
+      { id: 960, level: "1급", hanzi: "些", pinyin: "xiē", meaning: "몇, 약간, 조금" },
+      { id: 961, level: "1급", hanzi: "写", pinyin: "xiě", meaning: "쓰다, 적다" },
+      { id: 962, level: "1급", hanzi: "谢谢", pinyin: "xièxie", meaning: "고맙다, 감사하다" },
+      { id: 963, level: "4급", hanzi: "心情", pinyin: "xīnqíng", meaning: "마음, 심정, 기분" },
+      { id: 964, level: "4급", hanzi: "辛苦", pinyin: "xīnkǔ", meaning: "고생스럽다, 수고롭다, 수고하십니다" },
+      { id: 965, level: "2급", hanzi: "新", pinyin: "xīn", meaning: "새롭다, 새로, 새롭게" },
+      { id: 966, level: "3급", hanzi: "新闻", pinyin: "xīnwén", meaning: "(매스컴의) 뉴스, 새 소식" },
+      { id: 967, level: "3급", hanzi: "新鲜", pinyin: "xīnxiān", meaning: "신선하다, 싱싱하다" },
+      { id: 968, level: "4급", hanzi: "信封", pinyin: "xìnfēng", meaning: "편지 봉투" },
+      { id: 969, level: "4급", hanzi: "信息", pinyin: "xìnxī", meaning: "정보, 소식" },
+      { id: 970, level: "4급", hanzi: "信心", pinyin: "xìnxīn", meaning: "자신감, 확신, 신념" },
+      { id: 971, level: "3급", hanzi: "信用卡", pinyin: "xìnyòngkǎ", meaning: "신용카드" },
+      { id: 972, level: "4급", hanzi: "兴奋", pinyin: "xīngfèn", meaning: "흥분하다, (감정을) 불러일으키다" },
+      { id: 973, level: "1급", hanzi: "星期", pinyin: "xīngqī", meaning: "요일, 주" },
+      { id: 974, level: "4급", hanzi: "行", pinyin: "xíng", meaning: "~해도 좋다, 좋다" },
+      { id: 975, level: "3급", hanzi: "行李箱", pinyin: "xínglixiāng", meaning: "트렁크, 여행 가방" },
+      { id: 976, level: "4급", hanzi: "醒", pinyin: "xǐng", meaning: "잠에서 깨다" },
+      { id: 977, level: "4급", hanzi: "幸福", pinyin: "xìngfú", meaning: "행복, 행복하다" },
+      { id: 978, level: "4급", hanzi: "性别", pinyin: "xìngbié", meaning: "성별" },
+      { id: 979, level: "4급", hanzi: "性格", pinyin: "xìnggé", meaning: "성격" },
+      { id: 980, level: "2급", hanzi: "姓", pinyin: "xìng", meaning: "성이 ~이다" },
+      { id: 981, level: "3급", hanzi: "熊猫", pinyin: "xióngmāo", meaning: "판다" },
+      { id: 982, level: "2급", hanzi: "休息", pinyin: "xiūxi", meaning: "쉬다, 휴식하다" },
+      { id: 983, level: "4급", hanzi: "修理", pinyin: "xiūlǐ", meaning: "수리하다, 수선하다" },
+      { id: 984, level: "3급", hanzi: "需要", pinyin: "xūyào", meaning: "필요하다, 요구되다" },
+      { id: 985, level: "4급", hanzi: "许多", pinyin: "xǔduō", meaning: "매우 많다, 허다하다" },
+      { id: 986, level: "3급", hanzi: "选择", pinyin: "xuǎnzé", meaning: "고르다, 선택하다" },
+      { id: 987, level: "4급", hanzi: "学期", pinyin: "xuéqī", meaning: "학기" },
+      { id: 988, level: "1급", hanzi: "学生", pinyin: "xuésheng", meaning: "학생" },
+      { id: 989, level: "1급", hanzi: "学习", pinyin: "xuéxí", meaning: "공부하다, 배우다" },
+      { id: 990, level: "1급", hanzi: "学校", pinyin: "xuéxiào", meaning: "학교" },
+      { id: 991, level: "2급", hanzi: "雪", pinyin: "xuě", meaning: "눈" },
+      { id: 992, level: "4급", hanzi: "压力", pinyin: "yālì", meaning: "스트레스" },
+      { id: 993, level: "4급", hanzi: "牙膏", pinyin: "yágāo", meaning: "치약" },
+      { id: 994, level: "4급", hanzi: "亚洲", pinyin: "Yàzhōu", meaning: "고유 아시아주" },
+      { id: 995, level: "4급", hanzi: "呀", pinyin: "ya", meaning: "[놀람이나 경이로움 또는 의문 등을 나타냄]" },
+      { id: 996, level: "4급", hanzi: "严格", pinyin: "yángé", meaning: "엄격하다, 엄하다" },
+      { id: 997, level: "4급", hanzi: "严重", pinyin: "yánzhòng", meaning: "(상황 등이) 심각하다, 위급하다" },
+      { id: 998, level: "4급", hanzi: "研究", pinyin: "yánjiū", meaning: "연구, 연구하다, 탐구하다" },
+      { id: 999, level: "4급", hanzi: "盐", pinyin: "yán", meaning: "소금" },
+      { id: 1000, level: "2급", hanzi: "颜色", pinyin: "yánsè", meaning: "색, 색깔" },
+      { id: 1001, level: "2급", hanzi: "眼睛", pinyin: "yǎnjing", meaning: "눈" },
+      { id: 1002, level: "4급", hanzi: "眼镜", pinyin: "yǎnjìng", meaning: "안경" },
+      { id: 1003, level: "4급", hanzi: "演出", pinyin: "yǎnchū", meaning: "공연, 공연하다" },
+      { id: 1004, level: "4급", hanzi: "演员", pinyin: "yǎnyuán", meaning: "배우, 연기자" },
+      { id: 1005, level: "2급", hanzi: "羊肉", pinyin: "yángròu", meaning: "양고기" },
+      { id: 1006, level: "4급", hanzi: "阳光", pinyin: "yángguāng", meaning: "햇빛" },
+      { id: 1007, level: "4급", hanzi: "养成", pinyin: "yǎngchéng", meaning: "습관이 되다, 길러지다" },
+      { id: 1008, level: "4급", hanzi: "样子", pinyin: "yàngzi", meaning: "(사람의) 상황, 모습, 모양" },
+      { id: 1009, level: "3급", hanzi: "要求", pinyin: "yāoqiú", meaning: "요구하다, 요구, 요망" },
+      { id: 1010, level: "4급", hanzi: "邀请", pinyin: "yāoqǐng", meaning: "초대하다, 초청하다" },
+      { id: 1011, level: "2급", hanzi: "药", pinyin: "yào", meaning: "약, 약물" },
+      { id: 1012, level: "2급", hanzi: "要", pinyin: "yào", meaning: "조동사 ~하려 한다, ~해야 한다, 걸리다, 원하다, 필요하다" },
+      { id: 1013, level: "4급", hanzi: "要是", pinyin: "yàoshi", meaning: "만약, 만약 ~이라면" },
+      { id: 1014, level: "4급", hanzi: "钥匙", pinyin: "yàoshi", meaning: "열쇠" },
+      { id: 1015, level: "3급", hanzi: "爷爷", pinyin: "yéye", meaning: "할아버지" },
+      { id: 1016, level: "2급", hanzi: "也", pinyin: "yě", meaning: "~도, 역시" },
+      { id: 1017, level: "4급", hanzi: "也许", pinyin: "yěxǔ", meaning: "아마도, 어쩌면" },
+      { id: 1018, level: "4급", hanzi: "叶子", pinyin: "yèzi", meaning: "잎, 잎사귀" },
+      { id: 1019, level: "4급", hanzi: "页", pinyin: "yè", meaning: "(책의) 페이지, 쪽, 면" },
+      { id: 1020, level: "1급", hanzi: "一", pinyin: "yī", meaning: "1, 하나" },
+      { id: 1021, level: "3급", hanzi: "一般", pinyin: "yībān", meaning: "보통이다, 일반적이다" },
+      { id: 1022, level: "3급", hanzi: "一边", pinyin: "yībiān", meaning: "~하면서 ~하다" },
+      { id: 1023, level: "1급", hanzi: "一点儿", pinyin: "yīdiǎnr", meaning: "수량 약간, 조금" },
+      { id: 1024, level: "3급", hanzi: "一定", pinyin: "yídìng", meaning: "반드시, 필히, 꼭" },
+      { id: 1025, level: "3급", hanzi: "一共", pinyin: "yígòng", meaning: "모두, 전부, 합계" },
+      { id: 1026, level: "3급", hanzi: "一会儿", pinyin: "yíhuìr", meaning: "잠시, 짧은 시간, 잠깐 동안" },
+      { id: 1027, level: "2급", hanzi: "一起", pinyin: "yìqǐ", meaning: "같이, 함께" },
+      { id: 1028, level: "4급", hanzi: "一切", pinyin: "yíqiè", meaning: "일체, 전부, 모든" },
+      { id: 1029, level: "2급", hanzi: "一下", pinyin: "yíxià", meaning: "수량 동사 뒤에 쓰여 '좀 ~하다'의 뜻을 나타냄" },
+      { id: 1030, level: "3급", hanzi: "一样", pinyin: "yíyàng", meaning: "같다, 동일하다" },
+      { id: 1031, level: "3급", hanzi: "一直", pinyin: "yìzhí", meaning: "계속, 줄곧" },
+      { id: 1032, level: "1급", hanzi: "衣服", pinyin: "yīfu", meaning: "옷, 의복" },
+      { id: 1033, level: "1급", hanzi: "医生", pinyin: "yīshēng", meaning: "의사, 의원" },
+      { id: 1034, level: "1급", hanzi: "医院", pinyin: "yīyuàn", meaning: "병원" },
+      { id: 1035, level: "2급", hanzi: "已经", pinyin: "yǐjīng", meaning: "이미, 벌써" },
+      { id: 1036, level: "4급", hanzi: "以", pinyin: "yǐ", meaning: "~(으)로(써), ~을 가지고" },
+      { id: 1037, level: "3급", hanzi: "以前", pinyin: "yǐqián", meaning: "예전, 과거, 이전" },
+      { id: 1038, level: "4급", hanzi: "以为", pinyin: "yǐwéi", meaning: "생각하다, 여기다, 간주하다" },
+      { id: 1039, level: "1급", hanzi: "椅子", pinyin: "yǐzi", meaning: "의자" },
+      { id: 1040, level: "4급", hanzi: "艺术", pinyin: "yìshù", meaning: "예술" },
+      { id: 1041, level: "4급", hanzi: "意见", pinyin: "yìjiàn", meaning: "의견, 견해" },
+      { id: 1042, level: "2급", hanzi: "意思", pinyin: "yìsi", meaning: "의미, 뜻" },
+      { id: 1043, level: "4급", hanzi: "因此", pinyin: "yīncǐ", meaning: "그래서, 이로 인하여, 이 때문에" },
+      { id: 1044, level: "2급", hanzi: "因为A，所以B", pinyin: "yīnwèi A, suǒyǐ B", meaning: "A하기 때문에 그래서 B하다" },
+      { id: 1045, level: "2급", hanzi: "阴", pinyin: "yīn", meaning: "흐리다" },
+      { id: 1046, level: "3급", hanzi: "音乐", pinyin: "yīnyuè", meaning: "음악" },
+      { id: 1047, level: "3급", hanzi: "银行", pinyin: "yínháng", meaning: "은행" },
+      { id: 1048, level: "4급", hanzi: "引起", pinyin: "yǐnqǐ", meaning: "야기하다, 주의를 끌다, 불러일으키다" },
+      { id: 1049, level: "3급", hanzi: "饮料", pinyin: "yǐnliào", meaning: "음료" },
+      { id: 1050, level: "4급", hanzi: "印象", pinyin: "yìnxiàng", meaning: "인상" },
+      { id: 1051, level: "3급", hanzi: "应该", pinyin: "yīnggāi", meaning: "(마땅히) ~해야 한다, ~하는 것이 마땅하다" },
+      { id: 1052, level: "4급", hanzi: "赢", pinyin: "yíng", meaning: "이기다, 승리하다" },
+      { id: 1053, level: "3급", hanzi: "影响", pinyin: "yǐngxiǎng", meaning: "영향, 영향을 주다(끼치다)" },
+      { id: 1054, level: "4급", hanzi: "应聘", pinyin: "yìngpìn", meaning: "지원하다, 초빙에 응하다" },
+      { id: 1055, level: "4급", hanzi: "永远", pinyin: "yǒngyuǎn", meaning: "영원히, 언제까지나" },
+      { id: 1056, level: "4급", hanzi: "勇敢", pinyin: "yǒnggǎn", meaning: "용감하다" },
+      { id: 1057, level: "3급", hanzi: "用", pinyin: "yòng", meaning: "쓰다, 사용하다, ~으로" },
+      { id: 1058, level: "4급", hanzi: "优点", pinyin: "yōudiǎn", meaning: "장점" },
+      { id: 1059, level: "4급", hanzi: "优秀", pinyin: "yōuxiù", meaning: "우수하다, (품행이나 성적 등이) 아주 뛰어나다" },
+      { id: 1060, level: "4급", hanzi: "幽默", pinyin: "yōumò", meaning: "유머러스하다" },
+      { id: 1061, level: "4급", hanzi: "尤其", pinyin: "yóuqí", meaning: "특히, 더욱이" },
+      { id: 1062, level: "4급", hanzi: "由", pinyin: "yóu", meaning: "~가, ~이, ~으로" },
+      { id: 1063, level: "4급", hanzi: "由于", pinyin: "yóuyú", meaning: "~로 인하여, ~ 때문에" },
+      { id: 1064, level: "4급", hanzi: "邮局", pinyin: "yóujú", meaning: "우체국" },
+      { id: 1065, level: "3급", hanzi: "游戏", pinyin: "yóuxì", meaning: "게임, 놀이" },
+      { id: 1066, level: "2급", hanzi: "游泳", pinyin: "yóuyǒng", meaning: "수영하다, 헤엄치다" },
+      { id: 1067, level: "4급", hanzi: "友好", pinyin: "yǒuhǎo", meaning: "우호적이다" },
+      { id: 1068, level: "4급", hanzi: "友谊", pinyin: "yǒuyì", meaning: "우정, 우의" },
+      { id: 1069, level: "1급", hanzi: "有", pinyin: "yǒu", meaning: "있다" },
+      { id: 1070, level: "3급", hanzi: "有名", pinyin: "yǒumíng", meaning: "유명하다" },
+      { id: 1071, level: "4급", hanzi: "有趣", pinyin: "yǒuqù", meaning: "재미있다, 흥미가 있다" },
+      { id: 1072, level: "3급", hanzi: "又", pinyin: "yòu", meaning: "또한, 한편" },
+      { id: 1073, level: "2급", hanzi: "右边", pinyin: "yòubian", meaning: "오른쪽, 우측" },
+      { id: 1074, level: "4급", hanzi: "于是", pinyin: "yúshì", meaning: "그래서, 이리하여" },
+      { id: 1075, level: "2급", hanzi: "鱼", pinyin: "yú", meaning: "물고기" },
+      { id: 1076, level: "4급", hanzi: "愉快", pinyin: "yúkuài", meaning: "유쾌하다, 기쁘다, 즐겁다" },
+      { id: 1077, level: "4급", hanzi: "与", pinyin: "yǔ", meaning: "~와, ~과" },
+      { id: 1078, level: "4급", hanzi: "羽毛球", pinyin: "yǔmáoqiú", meaning: "배드민턴" },
+      { id: 1079, level: "4급", hanzi: "语法", pinyin: "yǔfǎ", meaning: "어법" },
+      { id: 1080, level: "4급", hanzi: "语言", pinyin: "yǔyán", meaning: "언어, 말" },
+      { id: 1081, level: "4급", hanzi: "预习", pinyin: "yùxí", meaning: "예습하다" },
+      { id: 1082, level: "3급", hanzi: "遇到", pinyin: "yùdào", meaning: "만나다, 마주치다" },
+      { id: 1083, level: "3급", hanzi: "元", pinyin: "yuán", meaning: "위안 [중국의 화폐 단위]" },
+      { id: 1084, level: "4급", hanzi: "原来", pinyin: "yuánlái", meaning: "원래의, 원래, 본래, 알고 보니" },
+      { id: 1085, level: "4급", hanzi: "原谅", pinyin: "yuánliàng", meaning: "양해하다" },
+      { id: 1086, level: "4급", hanzi: "原因", pinyin: "yuányīn", meaning: "원인" },
+      { id: 1087, level: "2급", hanzi: "远", pinyin: "yuǎn", meaning: "(공간적, 시간적으로) 멀다" },
+      { id: 1088, level: "3급", hanzi: "愿意", pinyin: "yuànyì", meaning: "바라다, 희망하다" },
+      { id: 1089, level: "4급", hanzi: "约会", pinyin: "yuēhuì", meaning: "데이트하다, 만날 약속을 하다" },
+      { id: 1090, level: "1급", hanzi: "月", pinyin: "yuè", meaning: "월, 달" },
+      { id: 1091, level: "3급", hanzi: "月亮", pinyin: "yuèliang", meaning: "달" },
+      { id: 1092, level: "4급", hanzi: "阅读", pinyin: "yuèdú", meaning: "(책 등을) 보다, 열독하다" },
+      { id: 1093, level: "3급", hanzi: "越", pinyin: "yuè", meaning: "점점 ~하다, ~할수록 ~하다" },
+      { id: 1094, level: "4급", hanzi: "云", pinyin: "yún", meaning: "구름" },
+      { id: 1095, level: "4급", hanzi: "允许", pinyin: "yǔnxǔ", meaning: "허락하다, 허가하다" },
+      { id: 1096, level: "2급", hanzi: "运动", pinyin: "yùndòng", meaning: "운동, 운동하다" },
+      { id: 1097, level: "4급", hanzi: "杂志", pinyin: "zázhì", meaning: "잡지" },
+      { id: 1098, level: "2급", hanzi: "再", pinyin: "zài", meaning: "~하고 나서, 다시" },
+      { id: 1099, level: "1급", hanzi: "再见", pinyin: "zàijiàn", meaning: "또 만나, 잘 가" },
+      { id: 1100, level: "1급", hanzi: "在", pinyin: "zài", meaning: "~에 있다, ~에(서), (마침) ~하고 있는 중이다" },
+      { id: 1101, level: "4급", hanzi: "咱们", pinyin: "zánmen", meaning: "우리(들)" },
+      { id: 1102, level: "4급", hanzi: "暂时", pinyin: "zànshí", meaning: "잠시, 잠깐, 일시" },
+      { id: 1103, level: "4급", hanzi: "脏", pinyin: "zāng", meaning: "더럽다, 지저분하다" },
+      { id: 1104, level: "2급", hanzi: "早上", pinyin: "zǎoshang", meaning: "아침" },
+      { id: 1105, level: "4급", hanzi: "责任", pinyin: "zérèn", meaning: "책임" },
+      { id: 1106, level: "1급", hanzi: "怎么", pinyin: "zěnme", meaning: "어떻게, 어째서, 왜" },
+      { id: 1107, level: "1급", hanzi: "怎么样", pinyin: "zěnmeyàng", meaning: "어떻다, 어떠하다" },
+      { id: 1108, level: "4급", hanzi: "增加", pinyin: "zēngjiā", meaning: "증가하다, 더하다" },
+      { id: 1109, level: "4급", hanzi: "占线", pinyin: "zhànxiàn", meaning: "통화 중이다, 사용 중이다" },
+      { id: 1110, level: "3급", hanzi: "站", pinyin: "zhàn", meaning: "서다, 역, 정류장" },
+      { id: 1111, level: "3급", hanzi: "张", pinyin: "zhāng", meaning: "장 [종이나 가죽 등을 세는 단위], [책상이나 탁자 등을 세는 단위]" },
+      { id: 1112, level: "3급", hanzi: "长", pinyin: "zhǎng", meaning: "생기다, 자라다" },
+      { id: 1113, level: "2급", hanzi: "丈夫", pinyin: "zhàngfu", meaning: "남편" },
+      { id: 1114, level: "4급", hanzi: "招聘", pinyin: "zhāopìn", meaning: "채용하다, 초빙하다, 초청하다" },
+      { id: 1115, level: "3급", hanzi: "着急", pinyin: "zháojí", meaning: "조급해하다, 안달하다" },
+      { id: 1116, level: "2급", hanzi: "找", pinyin: "zhǎo", meaning: "거슬러 주다, 찾다" },
+      { id: 1117, level: "4급", hanzi: "照", pinyin: "zhào", meaning: "(사진·영화를) 찍다" },
+      { id: 1118, level: "3급", hanzi: "照顾", pinyin: "zhàogù", meaning: "보살피다, 돌보다" },
+      { id: 1119, level: "3급", hanzi: "照片", pinyin: "zhàopiàn", meaning: "사진" },
+      { id: 1120, level: "3급", hanzi: "照相机", pinyin: "zhàoxiàngjī", meaning: "사진기" },
+      { id: 1121, level: "1급", hanzi: "这", pinyin: "zhè", meaning: "이, 이것" },
+      { id: 1122, level: "2급", hanzi: "着", pinyin: "zhe", meaning: "~하고 있다, ~해 있다 [동작이나 상태의 지속을 나타냄]" },
+      { id: 1123, level: "2급", hanzi: "真", pinyin: "zhēn", meaning: "정말, 확실히, 참으로" },
+      { id: 1124, level: "4급", hanzi: "真正", pinyin: "zhēnzhèng", meaning: "진정한, 참된" },
+      { id: 1125, level: "4급", hanzi: "整理", pinyin: "zhěnglǐ", meaning: "정리하다" },
+      { id: 1126, level: "4급", hanzi: "正常", pinyin: "zhèngcháng", meaning: "정상적이다" },
+      { id: 1127, level: "4급", hanzi: "正好", pinyin: "zhènghǎo", meaning: "마침 딱 맞다" },
+      { id: 1128, level: "4급", hanzi: "正确", pinyin: "zhèngquè", meaning: "올바르다, 정확하다" },
+      { id: 1129, level: "4급", hanzi: "正式", pinyin: "zhèngshì", meaning: "정규의, 정식의, 공식의" },
+      { id: 1130, level: "2급", hanzi: "正在", pinyin: "zhèngzài", meaning: "지금 ~하고 있는 중이다" },
+      { id: 1131, level: "4급", hanzi: "证明", pinyin: "zhèngmíng", meaning: "증명하다" },
+      { id: 1132, level: "4급", hanzi: "之", pinyin: "zhī", meaning: "~의" },
+      { id: 1133, level: "4급", hanzi: "支持", pinyin: "zhīchí", meaning: "지지하다, 견디다, 지탱하다" },
+      { id: 1134, level: "2급", hanzi: "只", pinyin: "zhǐ", meaning: "오직, 단지, 다만" },
+      { id: 1135, level: "2급", hanzi: "知道", pinyin: "zhīdào", meaning: "알다, 이해하다" },
+      { id: 1136, level: "4급", hanzi: "知识", pinyin: "zhīshi", meaning: "지식" },
+      { id: 1137, level: "4급", hanzi: "直接", pinyin: "zhíjiē", meaning: "직접적이다" },
+      { id: 1138, level: "4급", hanzi: "值得", pinyin: "zhídé", meaning: "~할 만한 가치가 있다, ~할 만하다" },
+      { id: 1139, level: "4급", hanzi: "职业", pinyin: "zhíyè", meaning: "직업, 프로의, 직업적인" },
+      { id: 1140, level: "4급", hanzi: "植物", pinyin: "zhíwù", meaning: "식물" },
+      { id: 1141, level: "3급", hanzi: "只", pinyin: "zhī", meaning: "마리 [날짐승이나 길짐승을 세는 단위]" },
+      { id: 1142, level: "4급", hanzi: "只好", pinyin: "zhǐhǎo", meaning: "부득이, 어쩔 수 없이" },
+      { id: 1143, level: "4급", hanzi: "只要", pinyin: "zhǐyào", meaning: "~하기만 하면" },
+      { id: 1144, level: "3급", hanzi: "只有A，才B", pinyin: "zhǐyǒu A, cái B", meaning: "A해야만 비로소 B하다" },
+      { id: 1145, level: "4급", hanzi: "指", pinyin: "zhǐ", meaning: "(손가락 등으로) 가리키다, 지시하다" },
+      { id: 1146, level: "4급", hanzi: "至少", pinyin: "zhìshǎo", meaning: "적어도, 최소한" },
+      { id: 1147, level: "4급", hanzi: "质量", pinyin: "zhìliàng", meaning: "품질, 질" },
+      { id: 1148, level: "1급", hanzi: "中国", pinyin: "Zhōngguó", meaning: "고유 중국" },
+      { id: 1149, level: "3급", hanzi: "中间", pinyin: "zhōngjiān", meaning: "중간, 한가운데" },
+      { id: 1150, level: "3급", hanzi: "中文", pinyin: "Zhōngwén", meaning: "고유 중문, 중국의 언어와 문자" },
+      { id: 1151, level: "1급", hanzi: "中午", pinyin: "zhōngwǔ", meaning: "정오, 점심" },
+      { id: 1152, level: "3급", hanzi: "终于", pinyin: "zhōngyú", meaning: "마침내, 결국, 끝내" },
+      { id: 1153, level: "3급", hanzi: "种", pinyin: "zhǒng", meaning: "종류, 부류, 가지" },
+      { id: 1154, level: "4급", hanzi: "重", pinyin: "zhòng", meaning: "무겁다, 중요하다" },
+      { id: 1155, level: "4급", hanzi: "重点", pinyin: "zhòngdiǎn", meaning: "중점" },
+      { id: 1156, level: "4급", hanzi: "重视", pinyin: "zhòngshì", meaning: "중시하다, 중요시하다" },
+      { id: 1157, level: "3급", hanzi: "重要", pinyin: "zhòngyào", meaning: "중요하다" },
+      { id: 1158, level: "3급", hanzi: "周末", pinyin: "zhōumò", meaning: "주말" },
+      { id: 1159, level: "4급", hanzi: "周围", pinyin: "zhōuwéi", meaning: "주변, 주위" },
+      { id: 1160, level: "3급", hanzi: "主要", pinyin: "zhǔyào", meaning: "주요한, 주된, 주로, 대부분" },
+      { id: 1161, level: "4급", hanzi: "主意", pinyin: "zhǔyi", meaning: "방법, 생각, 아이디어" },
+      { id: 1162, level: "1급", hanzi: "住", pinyin: "zhù", meaning: "살다, 거주하다" },
+      { id: 1163, level: "3급", hanzi: "注意", pinyin: "zhùyì", meaning: "조심하다, 주의하다" },
+      { id: 1164, level: "4급", hanzi: "祝贺", pinyin: "zhùhè", meaning: "축하하다" },
+      { id: 1165, level: "4급", hanzi: "著名", pinyin: "zhùmíng", meaning: "유명하다, 저명하다" },
+      { id: 1166, level: "4급", hanzi: "专门", pinyin: "zhuānmén", meaning: "특별히, 일부러, 전문적이다" },
+      { id: 1167, level: "4급", hanzi: "专业", pinyin: "zhuānyè", meaning: "전공, 전문" },
+      { id: 1168, level: "4급", hanzi: "转", pinyin: "zhuàn / zhuǎn", meaning: "돌다, 회전하다 / (방향·위치를) 꺾다, 바꾸다" },
+      { id: 1169, level: "4급", hanzi: "赚", pinyin: "zhuàn", meaning: "(돈을) 벌다" },
+      { id: 1170, level: "2급", hanzi: "准备", pinyin: "zhǔnbèi", meaning: "준비하다, 준비" },
+      { id: 1171, level: "4급", hanzi: "准确", pinyin: "zhǔnquè", meaning: "정확하다, 확실하다" },
+      { id: 1172, level: "4급", hanzi: "准时", pinyin: "zhǔnshí", meaning: "제때에, 정시에" },
+      { id: 1173, level: "1급", hanzi: "桌子", pinyin: "zhuōzi", meaning: "책상, 테이블" },
+      { id: 1174, level: "4급", hanzi: "仔细", pinyin: "zǐxì", meaning: "꼼꼼하다, 세심하다" },
+      { id: 1175, level: "3급", hanzi: "自己", pinyin: "zìjǐ", meaning: "자신, 자기, 스스로" },
+      { id: 1176, level: "4급", hanzi: "自然", pinyin: "zìrán", meaning: "자연" },
+      { id: 1177, level: "4급", hanzi: "自信", pinyin: "zìxìn", meaning: "자신만만하다, 자신감" },
+      { id: 1178, level: "3급", hanzi: "自行车", pinyin: "zìxíngchē", meaning: "자전거" },
+      { id: 1179, level: "1급", hanzi: "字", pinyin: "zì", meaning: "글자, 문자" },
+      { id: 1180, level: "4급", hanzi: "总结", pinyin: "zǒngjié", meaning: "총괄, 총결산하다, 총괄하다" },
+      { id: 1181, level: "3급", hanzi: "总是", pinyin: "zǒngshì", meaning: "언제나, 늘, 줄곧" },
+      { id: 1182, level: "2급", hanzi: "走", pinyin: "zǒu", meaning: "걷다, 떠나다" },
+      { id: 1183, level: "4급", hanzi: "租", pinyin: "zū", meaning: "세내다, 임차하다, 임대하다, 세를 주다" },
+      { id: 1184, level: "3급", hanzi: "嘴", pinyin: "zuǐ", meaning: "입의 속칭" },
+      { id: 1185, level: "2급", hanzi: "最", pinyin: "zuì", meaning: "가장, 제일" },
+      { id: 1186, level: "4급", hanzi: "最好", pinyin: "zuìhǎo", meaning: "~하는 것이 가장 좋다" },
+      { id: 1187, level: "3급", hanzi: "最后", pinyin: "zuìhòu", meaning: "맨 마지막의, 최후의" },
+      { id: 1188, level: "3급", hanzi: "最近", pinyin: "zuìjìn", meaning: "요즘, 최근" },
+      { id: 1189, level: "4급", hanzi: "尊重", pinyin: "zūnzhòng", meaning: "존중하다" },
+      { id: 1190, level: "1급", hanzi: "昨天", pinyin: "zuótiān", meaning: "어제" },
+      { id: 1191, level: "2급", hanzi: "左边", pinyin: "zuǒbian", meaning: "왼쪽, 왼편" },
+      { id: 1192, level: "4급", hanzi: "左右", pinyin: "zuǒyòu", meaning: "안팎, 가량, 좌우" },
+      { id: 1193, level: "4급", hanzi: "作家", pinyin: "zuòjiā", meaning: "작가" },
+      { id: 1194, level: "3급", hanzi: "作业", pinyin: "zuòyè", meaning: "숙제, 과제" },
+      { id: 1195, level: "4급", hanzi: "作用", pinyin: "zuòyòng", meaning: "효과, 작용, 영향" },
+      { id: 1196, level: "4급", hanzi: "作者", pinyin: "zuòzhě", meaning: "저자, 지은이" },
+      { id: 1197, level: "1급", hanzi: "坐", pinyin: "zuò", meaning: "(교통 수단을) 타다, 앉다" },
+      { id: 1198, level: "4급", hanzi: "座", pinyin: "zuò", meaning: "동, 채, 좌 [건물을 세는 단위]" },
+      { id: 1199, level: "4급", hanzi: "座位", pinyin: "zuòwèi", meaning: "좌석" },
+      { id: 1200, level: "1급", hanzi: "做", pinyin: "zuò", meaning: "~하다, 만들다" }
+              ];
+
+    let mode = 'list';
+    let filters = { lv: '전체', tone: '전체', rad: '전체' };
+    let filtered = [...WORDS];
     let quizWord = null;
     let wrongIds = JSON.parse(localStorage.getItem('hsk_wrong') || '[]');
-    let knownIds = JSON.parse(localStorage.getItem('hsk_known') || '[]');
 
-    async function loadWords() {
-      try {
-        const res = await fetch('./words.json');
-        allWords = await res.json();
-        document.getElementById('totalCount').textContent = `총 ${allWords.length}단어`;
-        applyFilter();
-      } catch (e) {
-        document.getElementById('totalCount').textContent = 'words.json 필요';
-        document.getElementById('studyHanzi').textContent = '데이터 없음';
-        document.getElementById('studyHint').textContent = '같은 폴더에 words.json 파일을 추가해 주세요.';
-      }
+    function getTone(syl) {
+      if (/[āēīōūǖ]/.test(syl)) return '1';
+      if (/[áéíóúǘ]/.test(syl)) return '2';
+      if (/[ǎěǐǒǔǚ]/.test(syl)) return '3';
+      if (/[àèìòùǜ]/.test(syl)) return '4';
+      return '0';
     }
 
-    function applyFilter() {
-      filtered = level === '전체' ? [...allWords] : allWords.filter(w => w.level === level);
-      idx = 0;
-      renderStudy();
-      nextQuiz();
-      renderWrong();
+    // 글자별·성조별 색 입히기
+    function colorizeHanzi(hanzi, pinyin) {
+      const syls = pinyin.trim().split(/\s+/);
+      const chars = [...hanzi];
+      return chars.map((ch, i) => {
+        const t = syls[i] ? getTone(syls[i]) : (syls[0] ? getTone(syls[0]) : '0');
+        return `<span class="t${t}">${ch}</span>`;
+      }).join('');
     }
 
-    function setLevel(lv, el) {
-      level = lv;
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    function colorizePinyin(pinyin) {
+      return pinyin.trim().split(/\s+/).map(s => `<span class="t${getTone(s)}">${s}</span>`).join(' ');
+    }
+
+    function normalizePinyin(s) {
+      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+    }
+
+    function setFilter(type, val, el) {
+      filters[type] = val;
+      document.querySelectorAll(`.chip[data-type="${type}"]`).forEach(c => c.classList.remove('active'));
       el.classList.add('active');
       applyFilter();
     }
 
+    function applyFilter() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      filtered = WORDS.filter(w => {
+        if (filters.lv !== '전체' && w.level !== filters.lv) return false;
+        if (filters.rad !== '전체' && w.rad !== filters.rad) return false;
+        if (filters.tone !== '전체') {
+          const tones = w.pinyin.split(/\s+/).map(getTone);
+          if (!tones.includes(filters.tone)) return false;
+        }
+        if (q) {
+          const hay = (w.hanzi + w.pinyin + normalizePinyin(w.pinyin) + w.meaning).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById('countText').textContent = `${filtered.length} / ${WORDS.length}단어`;
+      renderList();
+      if (mode === 'quiz') nextQuiz();
+      if (mode === 'wrong') renderWrong();
+    }
+
+    function renderWordCard(w, extraHtml = '') {
+      return `
+        <div class="word-item">
+          <div class="w-left">
+            <div class="w-hanzi">${colorizeHanzi(w.hanzi, w.pinyin)}</div>
+            <div class="w-pinyin">${colorizePinyin(w.pinyin)}</div>
+            <div class="w-meaning">${w.meaning}</div>
+          </div>
+          <div class="w-meta">
+            <span class="badge">${w.level}</span>
+            <span class="badge badge-rad">${w.rad}</span>
+            ${extraHtml}
+          </div>
+        </div>`;
+    }
+
+    function renderList() {
+      const el = document.getElementById('wordList');
+      if (!filtered.length) {
+        el.innerHTML = '<div class="card">조건에 맞는 단어가 없습니다.</div>';
+        return;
+      }
+      el.innerHTML = filtered.map(w => renderWordCard(w)).join('');
+    }
+
     function setMode(m) {
       mode = m;
-      document.querySelectorAll('.tab').forEach((t, i) => {
-        t.classList.toggle('active', ['study', 'quiz', 'wrong'][i] === m);
-      });
-      document.getElementById('studyView').classList.toggle('hidden', m !== 'study');
+      document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', ['list','quiz','wrong'][i] === m));
+      document.getElementById('listView').classList.toggle('hidden', m !== 'list');
       document.getElementById('quizView').classList.toggle('hidden', m !== 'quiz');
       document.getElementById('wrongView').classList.toggle('hidden', m !== 'wrong');
+      if (m === 'quiz') nextQuiz();
       if (m === 'wrong') renderWrong();
-    }
-
-    function renderStudy() {
-      if (!filtered.length) return;
-      const w = filtered[idx];
-      document.getElementById('studyBadge').textContent = `${w.level} · ${idx + 1}/${filtered.length}`;
-      document.getElementById('studyHanzi').textContent = w.hanzi;
-      document.getElementById('studyPinyin').textContent = w.pinyin;
-      document.getElementById('studyMeaning').textContent = w.meaning;
-      document.getElementById('studyAnswer').classList.add('hidden');
-      document.getElementById('studyHint').classList.remove('hidden');
-    }
-
-    function toggleAnswer() {
-      const ans = document.getElementById('studyAnswer');
-      const hint = document.getElementById('studyHint');
-      const show = ans.classList.contains('hidden');
-      ans.classList.toggle('hidden', !show);
-      hint.classList.toggle('hidden', show);
-    }
-
-    function nextWord() {
-      if (!filtered.length) return;
-      idx = (idx + 1) % filtered.length;
-      renderStudy();
-    }
-
-    function prevWord() {
-      if (!filtered.length) return;
-      idx = (idx - 1 + filtered.length) % filtered.length;
-      renderStudy();
-    }
-
-    function shuffleWords() {
-      for (let i = filtered.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
-      }
-      idx = 0;
-      renderStudy();
-    }
-
-    function markWord(isKnown) {
-      if (!filtered.length) return;
-      const id = filtered[idx].id;
-      if (isKnown) {
-        if (!knownIds.includes(id)) knownIds.push(id);
-        wrongIds = wrongIds.filter(x => x !== id);
-      } else {
-        if (!wrongIds.includes(id)) wrongIds.push(id);
-      }
-      localStorage.setItem('hsk_known', JSON.stringify(knownIds));
-      localStorage.setItem('hsk_wrong', JSON.stringify(wrongIds));
-      nextWord();
-    }
-
-    function normalizePinyin(s) {
-      return (s || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]/g, '');
     }
 
     function nextQuiz() {
       if (!filtered.length) return;
       quizWord = filtered[Math.floor(Math.random() * filtered.length)];
-      document.getElementById('quizBadge').textContent = `${quizWord.level} · #${quizWord.id}`;
+      document.getElementById('quizBadge').textContent = `${quizWord.level} · 부수: ${quizWord.rad}`;
       document.getElementById('quizHanzi').textContent = quizWord.hanzi;
       document.getElementById('inPinyin').value = '';
       document.getElementById('inMeaning').value = '';
       const box = document.getElementById('quizResult');
       box.className = 'result-box hidden';
-      box.innerHTML = '';
     }
 
     function checkQuiz() {
       if (!quizWord) return;
       const up = normalizePinyin(document.getElementById('inPinyin').value);
       const um = document.getElementById('inMeaning').value.trim().replace(/\s+/g, '');
-      const ansP = normalizePinyin(quizWord.pinyinPlain || quizWord.pinyin);
+      const ansP = normalizePinyin(quizWord.pinyin);
       const pOk = up.length > 0 && up === ansP;
-      const mParts = quizWord.meaning.split(/[,./()~]/).map(s => s.trim().replace(/\s+/g, '')).filter(s => s.length >= 1);
-      const mOk = um.length > 0 && (quizWord.meaning.replace(/\s+/g, '').includes(um) || mParts.some(p => um.includes(p) && p.length >= 2));
+      const mParts = quizWord.meaning.split(/[,./()~·]/).map(s => s.trim().replace(/\s+/g, '')).filter(Boolean);
+      const mOk = um.length > 0 && (quizWord.meaning.replace(/\s+/g, '').includes(um) || mParts.some(p => p.length >= 2 && um.includes(p)));
 
-      const box = document.getElementById('quizResult');
       const allOk = pOk && mOk;
-      box.className = 'result-box ' + (allOk ? 'result-ok' : 'result-bad');
+      const box = document.getElementById('quizResult');
+      box.className = 'result-box ' + (allOk ? 'ok' : 'bad');
       box.innerHTML = `
-        <strong>${allOk ? '정답입니다! 🎉' : '아쉬워요! 다시 확인해 보세요.'}</strong><br>
-        병음: <b>${quizWord.pinyin}</b> (${pOk ? '정답' : '오답'})<br>
-        뜻: <b>${quizWord.meaning}</b> (${mOk ? '정답' : '오답'})
+        <b>${allOk ? '정답입니다! 🎉' : '다시 확인해 보세요.'}</b><br>
+        병음: <b>${colorizePinyin(quizWord.pinyin)}</b> (${pOk ? 'O' : 'X'})<br>
+        뜻: <b>${quizWord.meaning}</b> (${mOk ? 'O' : 'X'})
       `;
       if (!allOk) {
         if (!wrongIds.includes(quizWord.id)) wrongIds.push(quizWord.id);
@@ -430,29 +1610,21 @@
 
     function renderWrong() {
       const el = document.getElementById('wrongList');
-      const items = allWords.filter(w => wrongIds.includes(w.id));
+      const items = WORDS.filter(w => wrongIds.includes(w.id));
       if (!items.length) {
-        el.innerHTML = '<div class="card"><div class="meaning">저장된 오답이 없습니다!</div></div>';
+        el.innerHTML = '<div class="card">저장된 오답이 없습니다!</div>';
         return;
       }
-      el.innerHTML = items.map(w => `
-        <div class="list-item">
-          <div>
-            <div class="list-hanzi">${w.hanzi} <span style="font-size:14px;color:#2563eb;font-weight:500;">${w.pinyin}</span></div>
-            <div class="list-sub">[${w.level}] ${w.meaning}</div>
-          </div>
-          <button class="chip" onclick="removeWrong(${w.id})">삭제</button>
-        </div>
-      `).join('');
+      el.innerHTML = items.map(w => renderWordCard(w, `<button class="chip" onclick="delWrong(${w.id})">삭제</button>`)).join('');
     }
 
-    function removeWrong(id) {
+    function delWrong(id) {
       wrongIds = wrongIds.filter(x => x !== id);
       localStorage.setItem('hsk_wrong', JSON.stringify(wrongIds));
       renderWrong();
     }
 
-    loadWords();
+    applyFilter();
   </script>
 </body>
 </html>
