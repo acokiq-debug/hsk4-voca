@@ -1,0 +1,13 @@
+[
+  { "id": 1, "level": "3급", "hanzi": "阿姨", "pinyin": "āyí", "pinyinPlain": "ayi", "meaning": "아주머니, 아줌마, 이모" },
+  { "id": 2, "level": "3급", "hanzi": "啊", "pinyin": "a", "pinyinPlain": "a", "meaning": "문장 끝에 쓰여 의문, 감탄, 찬탄을 나타냄" },
+  { "id": 3, "level": "3급", "hanzi": "矮", "pinyin": "ǎi", "pinyinPlain": "ai", "meaning": "(키가) 작다" },
+  { "id": 4, "level": "1급", "hanzi": "爱", "pinyin": "ài", "pinyinPlain": "ai", "meaning": "~하기 좋아하다, 사랑하다" },
+  { "id": 5, "level": "3급", "hanzi": "爱好", "pinyin": "àihào", "pinyinPlain": "aihao", "meaning": "취미, 애호, ~하기를 즐기다" },
+  { "id": 6, "level": "4급", "hanzi": "爱情", "pinyin": "àiqíng", "pinyinPlain": "aiqing", "meaning": "(남녀 간의) 사랑, 애정" },
+  { "id": 7, "level": "3급", "hanzi": "安静", "pinyin": "ānjìng", "pinyinPlain": "anjing", "meaning": "조용하다, 잠잠하다, 고요하다" },
+  { "id": 8, "level": "4급", "hanzi": "安排", "pinyin": "ānpái", "pinyinPlain": "anpai", "meaning": "(일·계획 등을) 안배하다, 일을 처리하다" },
+  { "id": 9, "level": "4급", "hanzi": "安全", "pinyin": "ānquán", "pinyinPlain": "anquan", "meaning": "안전하다" },
+  { "id": 10, "level": "4급", "hanzi": "按时", "pinyin": "ànshí", "pinyinPlain": "anshi", "meaning": "제때에, 시간에 맞추어" },
+  { "id": 11, "level": "4급", "hanzi": "按照", "pinyin": "ànzhào", "pinyinPlain": "anzhao", "meaning": "~에 따라" }
+]
