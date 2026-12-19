@@ -219,6 +219,21 @@
         <button class="chip" data-type="lv" onclick="setFilter('lv','4급',this)">4급</button>
       </div>
       <div class="filter-row">
+        <span class="filter-label">Day</span>
+        <select id="daySelect" onchange="applyFilter()" style="padding:4px 8px; border-radius:6px; border:1px solid #ccc;">
+          <option value="all">전체</option>
+          <option value="1">Day 1</option>
+          <option value="2">Day 2</option>
+          <option value="3">Day 3</option>
+          <option value="4">Day 4</option>
+          <option value="5">Day 5</option>
+          <option value="6">Day 6</option>
+        </select>
+        <label style="margin-left:10px; font-size:13px; cursor:pointer;">
+          <input type="checkbox" id="cumulativeCheck" onchange="applyFilter()"> 이전 Day까지 누적 학습
+        </label>
+      </div>
+      <div class="filter-row">
         <span class="filter-label">성조</span>
         <button class="chip active" data-type="tone" onclick="setFilter('tone','전체',this)">전체</button>
         <button class="chip" data-type="tone" onclick="setFilter('tone','1',this)">1성</button>
@@ -1537,7 +1552,22 @@
 
     function applyFilter() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const dayVal = document.getElementById('daySelect').value;
+      const isCumulative = document.getElementById('cumulativeCheck').checked;
+
       filtered = WORDS.filter(w => {
+        // Day 필터링
+        if (dayVal !== 'all') {
+          const targetDay = Number(dayVal);
+          if (isCumulative) {
+            // 누적 학습: Day 1 ~ 선택한 Day까지
+            if (!w.day || w.day > targetDay) return false;
+          } else {
+            // 해당 Day만
+            if (w.day !== targetDay) return false;
+          }
+        }
+
         if (filters.lv !== '전체' && w.level !== filters.lv) return false;
         if (filters.tone !== '전체') {
           const tones = w.pinyin.split(/\s+/).map(getTone);
